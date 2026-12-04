@@ -7,6 +7,7 @@ import {categories,courseStatus,limits,mixMenuOptions,singleMenuTimes,durationsF
 import {createStudy,studyPages} from './study.js';
 import {renderAdPage} from './ads.js';
 import {createStudySpeech} from './study-speech.js';
+import {gestureLink,gestureScreen,pocketEditor,pocketOptions,pocketPicker,pocketSection} from './contact-tools.js';
 
 const $=id=>document.getElementById(id);
 const main=$('main');
@@ -31,13 +32,16 @@ let page='home',category=0,query='',answer='';
 let quiz=null,quizMode='toJa',quizPool='all',editId='',installPrompt=null,customerContent=null;
 const bodySelection=new Set();
 const reception={cap:'all',other:0,time:'',wait:'',course:{},priceKind:'auto',showPrices:null};
-let guest=null;
+let guest=null,pocketQuery='',gestureFrom='home';
 let toastTimer,utterance;
 const synth=window.speechSynthesis;
 const currentLang=()=>state.language;
 const phrases=()=>listPhrases(state);
 const phraseByKey=key=>phrases().find(p=>p.key===key);
 const isFavorite=key=>state.favorites.includes(key);
+const inPocket=key=>state.pocket.includes(key);
+const pocketRows=()=>state.pocket.map(phraseByKey).filter(Boolean);
+const availablePocketPhrases=()=>pocketQuery.trim()?searchPhrases(phrases(),pocketQuery):phrases();
 const studyAudio=createStudySpeech({synthesis:synth,Utterance:window.SpeechSynthesisUtterance,
   audio:()=>state.audio,hidden:()=>document.hidden});
 const study=createStudy({state:()=>state,lang:currentLang,phrases,commit,go,draw,toast,speech:studyAudio,page:()=>page,root:main});
@@ -103,21 +107,23 @@ function drawCustomer(){
     <p>${esc(content.ja)}</p></div>
     <div class="actions">${button(expanded?labels[0]:'読み上げ','speak',{value:text,symbol:'sound',className:'primary',disabled:!text})}
     ${expanded?'':button('お客様に見せる','expand-dialog',{symbol:'screen',disabled:!text})}
-    ${!expanded&&phrase?button(isFavorite(phrase.key)?'お気に入り済み':'お気に入り','favorite',{value:phrase.key,symbol:'star',pressed:isFavorite(phrase.key)}):''}</div>`;
+    ${!expanded&&phrase?button(isFavorite(phrase.key)?'お気に入り済み':'お気に入り','favorite',{value:phrase.key,symbol:'star',pressed:isFavorite(phrase.key)}):''}
+    ${!expanded&&phrase&&phraseByKey(phrase.key)?button(inPocket(phrase.key)?'ポケットから解除':'ポケットに追加','pocket-toggle',{
+      value:phrase.key,symbol:'plus',pressed:inPocket(phrase.key)}):''}</div>`;
 }
 function languagePicker(){
   return `<div class="langs" role="group" aria-label="利用言語">${languages.map(l=>button(languageLabels[l],'language',{value:l,pressed:l===currentLang(),disabled:page==='quiz'&&quiz&&!quiz.done})).join('')}</div>`;
 }
 function home(){
   const lang=currentLang();
-  const quick=(state.favorites.length?state.favorites:['during-1','during-2','before-5','menu-3','checkout-3']).map(phraseByKey).filter(Boolean).slice(0,8);
   return `<label class="search">${icon('search')}<input type="search" id="search" value="${esc(query)}" placeholder="日本語で検索（例：力加減、トイレ）" aria-label="日本語でフレーズ検索" autocomplete="off"></label>
     <div id="results" ${query.trim()?'':'hidden'}></div>
     <div id="home-content" ${query.trim()?'hidden':''}>
       <div class="tools">${tools.map(([id,label])=>button(label,'go',{value:id,symbol:id})).join('')}</div>
+      <div class="home-contact-extra">${gestureLink()}</div>
+      ${pocketSection(pocketRows(),lang)}
       <section class="home-section"><h2>場面から探す</h2><div class="category-grid">
       ${categoryLabels.map((label,i)=>button(label,'category',{value:i})).join('')}</div></section>
-      ${quick.length?`<section class="home-section"><h2>よく使うフレーズ</h2><div class="list wide">${quick.map(p=>phraseRow(p)).join('')}</div></section>`:''}
     </div>
     <div class="home-footer"><a href="https://translate.google.com/?sl=ja&amp;tl=${lang}&amp;op=translate" target="_blank" rel="noopener noreferrer">Google 翻訳を開く ↗</a></div>`;
 }
@@ -142,7 +148,7 @@ function phraseList(list){
 function answerScreen(kind){
   const lang=currentLang(),q=phraseByKey(kind==='pressure'?'during-1':'interview-3')??data.phrases.find(p=>p.key===(kind==='pressure'?'during-1':'interview-3'));
   const options=kind==='pressure'?data.pressureAnswers:data.painAnswers;
-  return `${subhead(kind==='pressure'?'力加減':'痛みの確認')}<section class="panel stack">
+  return `${subhead(kind==='pressure'?'力加減':'痛みの確認')}${kind==='pressure'?`<div class="context-gesture">${gestureLink()}</div>`:''}<section class="panel stack">
     <p class="translation" lang="${lang}">${esc(q[lang])}</p><small>${esc(q.ja)}</small>
     <div class="actions">${button('質問を読み上げ','speak',{value:q[lang],symbol:'sound'})}</div>
     <div class="answers">${options.map((p,i)=>`<button type="button" data-action="answer" data-value="${i}" aria-pressed="${answer===String(i)}"><span class="answer-foreign" lang="${lang}">${esc(p[lang])}</span><small>${esc(p.ja)}</small></button>`).join('')}</div>
@@ -297,7 +303,7 @@ function phraseEditor(){
 }
 function backupScreen(){
   return `${subhead('バックアップ・復元','settings')}<section class="panel stack">
-  <h3>JSONバックアップ</h3><p>お気に入り・フレーズ・学習とクイズの記録・メニュー・音声などをまとめて保存します。</p>
+  <h3>JSONバックアップ</h3><p>フレーズポケット・お気に入り・フレーズ・学習とクイズの記録・メニュー・音声などをまとめて保存します。</p>
   ${button('JSONをダウンロード','export',{className:'primary'})}</section>
   <section class="panel stack"><h3>バックアップを復元</h3>
   <p>選んだファイルの内容で、この端末の保存データを置き換えます。本人限定テスト版から移すときは、テスト版のこの画面で保存したJSONを選んでください。</p>
@@ -308,7 +314,8 @@ function categoryScreen(){
   const heading=subhead(categoryLabels[category]);
   const receptionPage=category===0||category===1;
   const matching=phrases().filter(p=>p.category===categories[category]);
-  return heading+(receptionPage?makeReception(state,reception)+'<section class="panel"><h3>接客フレーズ</h3></section>':'')+phraseList(matching);
+  const gesture=category===3?`<div class="context-gesture">${gestureLink()}</div>`:'';
+  return heading+gesture+(receptionPage?makeReception(state,reception)+'<section class="panel"><h3>接客フレーズ</h3></section>':'')+phraseList(matching);
 }
 function draw(preserve=true){
   const active=document.activeElement;
@@ -321,11 +328,13 @@ function draw(preserve=true){
       const original=data.phrases.find(p=>p.ja===ja);
       return phraseRow(phraseByKey(original.key)??original,true,'posture-speak');
     }).join('')}</section>`,
-    ...study.views,quiz:quizScreen,favorites:()=>subhead('お気に入り')+phraseList(state.favorites.map(phraseByKey).filter(Boolean)),
+    pocket:()=>pocketEditor(pocketRows(),lang),'pocket-add':()=>pocketPicker(pocketQuery,availablePocketPhrases(),state.pocket),
+    gestures:()=>gestureScreen(lang),...study.views,quiz:quizScreen,favorites:()=>subhead('お気に入り')+phraseList(state.favorites.map(phraseByKey).filter(Boolean)),
     settings:settingsScreen,menus:menuSettings,'menu-edit':renderMenuEditor,backup:backupScreen,'phrase-settings':phraseSettings,'phrase-edit':phraseEditor,
   };
   document.body.classList.toggle('body-route',page==='body');
   document.body.classList.toggle('guest-route',page==='guest');
+  document.body.classList.toggle('gesture-route',page==='gestures');
   $('header').innerHTML=`<div class="brand"><img src="./salon-gogaku-192.png" alt=""><div><h1>サロン語学</h1><p>B面</p>${page==='home'?'<p class="brand-tagline">接客にも、毎日の学習にも。</p>':''}</div></div>
     ${button('','go',{value:'settings',symbol:'gear',title:'設定',className:'gear'})}`;
   const isStudy=study.hasStudyPage(page);
@@ -353,6 +362,7 @@ function go(next,push=true){
   if(next!==page){if(study.hasStudyPage(page))study.stop();answer='';synth?.cancel();}
   if(next==='body'&&next!==page)bodySelection.clear();
   if(next==='quiz'&&quiz&&quiz.lang!==currentLang())quiz=null;
+  if(next==='pocket-add'&&next!==page)pocketQuery='';
   page=next;
   draw(false);
   window.scrollTo(0,0);
@@ -360,7 +370,7 @@ function go(next,push=true){
   if(push){
     const name=next==='category'?'section-'+category:next;
     const hash=name==='home'?'':name;
-    if(location.hash.slice(1)!==hash)history.pushState({page:next,category,editId},'',
+    if(location.hash.slice(1)!==hash)history.pushState({page:next,category,editId,gestureFrom},'',
       hash?'#'+hash:location.pathname+location.search);
   }
 }
@@ -377,8 +387,9 @@ function openRoute(){
     category=Number(route.at(-1));
     go('category',false);
   }else{
-    const safeRoutes=['home','pressure','pain','body','posture','quiz','favorites',...studyPages,...workPages];
+    const safeRoutes=['home','pressure','pain','body','posture','quiz','favorites','pocket','pocket-add','gestures',...studyPages,...workPages];
     editId=history.state?.editId??'';
+    if(route==='gestures')gestureFrom=history.state?.gestureFrom??'home';
     go(safeRoutes.includes(route)?route:'home',false);
   }
 }
@@ -423,6 +434,19 @@ function toggleFavorite(key){
   if(dialog.open)drawCustomer();
   draw();
 }
+function setPocket(key,added){
+  if((added&&!phraseByKey(key))||added===inPocket(key))return;
+  if(commit(s=>{s.pocket=added?[...s.pocket,key]:s.pocket.filter(item=>item!==key);})){
+    if(dialog.open)drawCustomer();
+    draw();
+    toast(added?'ポケットに追加しました。':'ポケットから解除しました。');
+  }
+}
+function movePocket(key,offset){
+  const index=state.pocket.indexOf(key),target=index+offset;
+  if(index<0||target<0||target>=state.pocket.length)return;
+  renderIfChanged(commit(s=>{[s.pocket[index],s.pocket[target]]=[s.pocket[target],s.pocket[index]];}));
+}
 function downloadBackup(){
   const backup=new Blob([JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});
   const url=URL.createObjectURL(backup);
@@ -454,6 +478,27 @@ const actions={
   'close-dialog'(){dialog.close();synth?.cancel();},
   'expand-dialog'(){dialog.dataset.presentation='open';drawCustomer();},
   favorite:toggleFavorite,
+  'pocket-toggle':key=>setPocket(key,!inPocket(key)),
+  'pocket-add':key=>setPocket(key,true),
+  'pocket-remove':key=>setPocket(key,false),
+  'pocket-up':key=>movePocket(key,-1),
+  'pocket-down':key=>movePocket(key,1),
+  'pocket-play'(key){
+    const phrase=phraseByKey(key);
+    if(phrase?.[currentLang()]){
+      showCustomer(phrase,{expanded:true,phrase});
+      speak(phrase[currentLang()]);
+    }
+  },
+  'gesture-open'(){
+    gestureFrom=page;
+    go('gestures');
+  },
+  'gesture-back'(){
+    if(history.state?.page==='gestures'&&history.state.gestureFrom===gestureFrom){history.back();return;}
+    if(gestureFrom==='category'){category=3;go('category');}
+    else go(gestureFrom==='pressure'?'pressure':'home');
+  },
   answer(value){answer=answer===value?'':value;draw();},
   'body-whole'(){changeZone('whole');},
   'body-clear'(){bodySelection.clear();draw();},
@@ -574,6 +619,7 @@ const actions={
       if(key.startsWith('u'))s.customPhrases=s.customPhrases.filter(p=>`u${p.id}`!==key);
       else if(!s.hiddenPhrases.includes(key))s.hiddenPhrases.push(key);
       s.favorites=s.favorites.filter(k=>k!==key);
+      s.pocket=s.pocket.filter(k=>k!==key);
       s.progress=s.progress.filter(p=>p.phraseKey!==key);
     })){quiz=null;go('phrase-settings');}
   },
@@ -667,7 +713,7 @@ async function restore(fileInput){
   let restored;
   try {restored=importBackup(JSON.parse(await file.text()));}
   catch{toast('復元できませんでした。対応するバックアップJSONを選んでください。');return;}
-  if(!confirm(`お気に入り ${restored.favorites.length}件、追加フレーズ ${restored.customPhrases.length}件、メニュー ${restored.menus.length}件。この内容で端末のデータを置き換えますか？`))return;
+  if(!confirm(`ポケット ${restored.pocket.length}件、お気に入り ${restored.favorites.length}件、追加フレーズ ${restored.customPhrases.length}件、メニュー ${restored.menus.length}件。この内容で端末のデータを置き換えますか？`))return;
   if(commit(s=>Object.assign(s,restored))){
     quiz=null;reception.course={};reception.showPrices=null;reception.priceKind='auto';
     draw();toast('バックアップを復元しました。');
@@ -723,6 +769,10 @@ document.addEventListener('input',e=>{
     reception[e.target.name]=e.target.value;
   }
   if(e.target.id==='search'){query=e.target.value;renderSearch();}
+  if(e.target.id==='pocket-search'){
+    pocketQuery=e.target.value;
+    $('pocket-options').innerHTML=pocketOptions(availablePocketPhrases(),state.pocket);
+  }
   if(e.target.name==='time'&&e.target.form?.dataset.form==='arrival'){
     e.target.removeAttribute('aria-invalid');
     const error=e.target.form.querySelector('#arrival-time-error');

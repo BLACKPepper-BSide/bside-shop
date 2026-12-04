@@ -45,7 +45,7 @@ export function renderAdPage(root,markup,page,placement,slotMarkup,languagePicke
   if(page==='settings'){
     const version=document.createElement('footer');
     version.className='settings-version';
-    version.textContent='Ver.1.2.1';
+    version.textContent='Ver.1.3';
     content.append(version);
   }
   const next=content.querySelector('.ad');

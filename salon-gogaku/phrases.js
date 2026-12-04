@@ -507,6 +507,28 @@ export default {
       "koReading": "クロム シジャカルケヨ"
     },
     {
+      "key": "before-13",
+      "category": "施術前",
+      "ja": "お手洗いはよろしかったですか？",
+      "en": "Would you like to use the restroom before we begin?",
+      "enReading": "ウッジュー ライク トゥ ユーズ ザ レストルーム ビフォー ウィ ビギン",
+      "zh": "您要先去一下洗手间吗？",
+      "zhPinyin": "Nín yào xiān qù yíxià xǐshǒujiān ma?",
+      "ko": "시작하기 전에 화장실에 다녀오시겠어요?",
+      "koReading": "シジャカギ ジョネ ファジャンシレ タニョオシゲッソヨ"
+    },
+    {
+      "key": "before-14",
+      "category": "施術前",
+      "ja": "お手洗いはこちらです。",
+      "en": "The restroom is this way.",
+      "enReading": "ザ レストルーム イズ ディス ウェイ",
+      "zh": "洗手间在这边。",
+      "zhPinyin": "Xǐshǒujiān zài zhèbiān.",
+      "ko": "화장실은 이쪽입니다.",
+      "koReading": "ファジャンシルン イッチョギムニダ"
+    },
+    {
       "key": "during-1",
       "category": "施術中",
       "ja": "力加減はいかがですか？",

@@ -14,7 +14,7 @@ const menuTemplates = [
 ];
 
 export const newState=()=>({
-  app:'bside-salon-phrases',version:1,language:'en',favorites:[],progress:[],learningHistory:[],
+  app:'bside-salon-phrases',version:1,language:'en',favorites:[],pocket:[],progress:[],learningHistory:[],
   customPhrases:[],phraseOverrides:[],hiddenPhrases:[],quizAttempts:[],nextPhraseId:1,
   menus:menuTemplates.map(([id,name,description,scope,oil,durations])=>({
     id,name,description,scope,oil,durations,minimum:15,combine:true,visible:true,prices:{},
@@ -180,6 +180,7 @@ export function importBackup(raw){
     ||!raw.quizAttempts.every(q=>object(q)&&validKey(q.phraseKey)&&languages.includes(q.lang)&&modes.includes(q.mode)&&typeof q.correct==='boolean'&&yearDate(q.createdAt)))return fail();
   const state=newState();
   if(raw.app===state.app){
+    if(raw.pocket!==undefined&&(!Array.isArray(raw.pocket)||!raw.pocket.every(validKey)))return fail();
     const a=raw.audio;
     if(!languages.includes(raw.language)||!Array.isArray(raw.menus)||!raw.menus.every(validMenu)||new Set(raw.menus.map(m=>m.id)).size!==raw.menus.length
       ||!validDuration(raw.storeMin)||[raw.allowMix,raw.showPrices].some(v=>typeof v!=='boolean')
@@ -193,7 +194,9 @@ export function importBackup(raw){
       ||!raw.customPhrases.every(p=>Number.isSafeInteger(p.id)&&p.id>0)
       ||new Set(raw.customPhrases.map(p=>p.id)).size!==raw.customPhrases.length
       ||!Number.isSafeInteger(raw.nextPhraseId)||raw.nextPhraseId<1)return fail();
-    for(const key of Object.keys(state))if(key!=='study')state[key]=raw[key];
+    for(const key of Object.keys(state))if(key!=='study'&&key!=='pocket')state[key]=raw[key];
+    const available=new Set(listPhrases(state).map(p=>p.key));
+    state.pocket=[...new Set(raw.pocket??[])].filter(key=>available.has(key));
     state.study=readStudy(raw.study);
   }else{
     state.favorites=[...new Set(raw.favorites)];
