@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "B面｜サロン語学",
+  "short_name": "サロン語学",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#795844",
+  "theme_color": "#795844",
+  "icons": [
+    {
+      "src": "./salon-gogaku-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./salon-gogaku-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./salon-gogaku-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "description": "接客にも、毎日の学習にも。英語・中国語・韓国語。"
+}
