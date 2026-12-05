@@ -1,0 +1,1907 @@
+<!doctype html><html lang="ja" data-edition="free" data-goal-presets="[]" data-asset-target="0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; manifest-src 'self'; img-src 'self'; connect-src https://api.frankfurter.dev; base-uri 'none'; form-action 'none'"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="theme-color" content="#203955"><title>B面｜Fukusen Free</title><style>:root{font-family:system-ui,-apple-system,sans-serif;background:#faf8f1;color:#182739}*{box-sizing:border-box}body{margin:0}header{background:#203955;color:white;padding:19px 16px}header small{color:#dee8f4}main{max-width:760px;margin:auto;padding:14px 14px 92px}.panel{background:white;border-radius:16px;padding:17px;margin-bottom:13px;box-shadow:0 2px 12px #14263b0b}h2{font-size:17px;margin:0 0 12px}h3{font-size:14px;margin:12px 0}.total{font-size:31px;font-weight:800;letter-spacing:-1px}.muted{font-size:12px;color:#66768a}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tile{background:#f0f4f8;border-radius:12px;padding:12px}.tile strong{font-size:18px;overflow-wrap:anywhere}label{display:block;font-size:13px;font-weight:700;margin:11px 0 5px}input,select{width:100%;padding:12px;border:1px solid #ccd7e3;border-radius:10px;font-size:16px;background:white;color:#182739}button{border:0;background:#294b70;color:white;padding:12px 15px;border-radius:11px;font-size:14px;font-weight:700;cursor:pointer}button.secondary{background:#edf1f6;color:#23415e}button.danger{background:#fff0f0;color:#b92c2c}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #dce4ed;display:flex;justify-content:center;padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:2}nav button{background:transparent;color:#53687e;font-size:12px;flex:1;max-width:150px;padding:9px 2px}nav button.active{color:#2a4b6e;background:#edf3fb}.hide{display:none!important}.history{border-top:1px solid #e8edf3;padding:12px 0}.bar{height:11px;background:#e5ecf5;border-radius:99px;overflow:hidden}.bar>div{height:100%;background:#3c638c}.notice{padding:10px;background:#fff7df;border-radius:10px;font-size:12px;color:#77550a} .error{color:#bb2525;font-size:13px} .positive{color:#147e50} .negative{color:#bf3945}.entry-title,.entry-meta,.previewRows,.ledgerSummary{overflow-wrap:anywhere}
+.previewRows{max-height:300px;overflow:auto}
+.history .actions{flex-shrink:0}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:12px 0;font-size:12px;text-align:center}
+.calendar span{border-radius:5px;padding:4px 0}
+.calendar .payday{background:#edf3fb;color:#2a4b6e;font-weight:700}
+.history .row{align-items:flex-start}
+@media(max-width:390px){.history button{padding:9px 8px}.history .actions{gap:4px}}
+
+textarea{width:100%;max-width:100%;padding:12px;border:1px solid #ccd7e3;border-radius:10px;font:inherit;color:inherit;resize:vertical}
+input,select{min-width:0}label,.muted{overflow-wrap:anywhere}.forecast-cards{margin-top:14px}.forecast-cards .tile strong{display:block;margin-top:4px}
+#forecastCalendar table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px}
+#forecastCalendar th,#forecastCalendar td{text-align:right;overflow-wrap:anywhere;padding:8px 4px;border-bottom:1px solid #e8edf3}
+#forecastCalendar th:first-child{width:13%;text-align:left}
+.metrics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:8px;margin:12px 0;font-size:14px}
+.metrics dt{color:#53687e}.metrics dd{margin:0;text-align:right;font-weight:700;overflow-wrap:anywhere}
+.chart-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:8px;margin:10px 0}
+.chart-row strong{text-align:right;overflow-wrap:anywhere}.bar .future-bar{background:#8961af}
+details{margin-top:12px}summary{cursor:pointer}
+#goalCandidates button{padding:10px 8px;white-space:nowrap}.row>div{min-width:0}
+@media(max-width:380px){.panel{padding:13px}nav button{font-size:11px;padding-inline:0}nav button div{white-space:nowrap}#forecastCalendar th,#forecastCalendar td{font-size:12px}}
+
+[data-profile-open]{flex-shrink:0;white-space:nowrap;padding-inline:10px}
+@media(max-width:420px){#dividendPanel>.grid{grid-template-columns:minmax(0,1fr)}.wide-field{grid-column:1 / -1}}
+.ad-slot{padding:11px;margin:0 0 12px;text-align:center;background:#f1f5fa;border:1px dashed #b9c9dc;color:#53687e;border-radius:12px;font-size:13px}
+.reach{padding:5px 8px;border-radius:8px;background:#e8f6ee;color:#116641;flex:none;font-size:13px}
+#simulationPanel,#candidateEditor,#growthDetails,#growthPanel,#divGoalForm{scroll-margin-top:12px}
+#planning article p{white-space:pre-wrap}
+#positions details>summary{color:#0d579b;font-weight:700}
+#fxForm .fx-toggle{display:flex;align-items:flex-start;gap:8px}#fxForm input[type=checkbox]{width:18px;height:18px;margin:0;flex:none}
+#growthChart .chart-row{font-size:14px}
+a{color:#0d579b}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:46px;height:46px;border-radius:12px;flex:none}.brand h1{font-size:21px;font-weight:800;line-height:1.2;margin:0}.tagline{margin:5px 0 0;font-size:14px;color:#f4efe5}[data-edition=personal] .free-only,[data-edition=free] .personal-only{display:none}
+</style></head><body><header><div class="brand"><img src="./icon-192.png" alt="" width="46" height="46"><div><h1>B面｜Fukusen Free</h1><p class="tagline">小さな積み重ね、末広がりの未来。</p></div></div><div><small>Ver.4 · <span class="personal-only">本人専用・広告なし</span><span class="free-only">無料版</span> · 端末内保存</small></div></header><main><section id="home"><aside id="homeAd" class="ad-slot" aria-label="広告枠">広告枠（配信準備中）</aside><div class="panel"><div class="muted">楽天証券｜総資産評価額</div><div class="total" id="total">¥0</div><div class="muted" id="updated">まだ記録がありません</div><div class="actions"><button id="openForecast" class="secondary">配当予想</button><button id="homePositions" class="secondary">保有銘柄</button></div></div><div class="panel"><h2>資産内訳</h2><div class="grid" id="tiles"></div><div style="margin-top:12px" id="mix"></div></div><div class="panel"><h2>総資産の推移</h2><label for="assetPeriod">期間の単位</label><select id="assetPeriod"><option value="day">日別</option><option value="month" selected>月別</option><option value="year">年別</option></select><p class="muted">各期間の最後の記録を表示します。</p><div id="assetTrend" class="muted"></div></div><div class="panel"><div class="row"><h2>資産履歴</h2><button id="homeHistory" class="secondary">すべて見る</button></div><div class="muted">同じ日の記録を個別に表示します。ホームの総資産には最新の記録を使います。</div><div id="recent"></div></div></section><section id="assets" class="hide"><div class="panel"><h2>資産額を更新</h2><p class="muted">楽天証券の表示額を円で入力。米ドル資産も円換算した金額を入力してください。</p><label for="date">記録日</label><input type="text" id="date" inputmode="numeric" placeholder="例：2026-11-23" maxlength="16"><p class="muted">例：2026-11-23 または 20261123。初期値は今日の日付です。</p><div id="fields"></div><div class="actions"><button id="save">この内容で履歴を保存</button></div><p class="muted">同じ日に複数回保存すると、別々の履歴として残ります。保存後に編集・削除できます。</p><div id="saveMsg" role="status"></div></div></section><section id="history" class="hide"><div class="panel"><h2>保存履歴</h2><div id="historyList"></div></div></section><section id="trades" class="hide">
+  <div class="panel">
+    <h2>取引・配当</h2>
+    <div class="actions" id="ledgerTabs">
+      <button data-ledger="list">取引・入出金</button>
+      <button data-ledger="positions" class="secondary">銘柄別</button>
+      <button data-ledger="dividends" class="secondary">配当</button>
+    </div>
+  </div>
+  <div class="panel" id="csvPanel">
+    <h2>CSV取込・出力</h2>
+    <label for="csvFiles">楽天証券CSV（複数選択可）</label>
+    <input id="csvFiles" type="file" accept=".csv,text/csv" multiple>
+    <div id="csvStatus" role="status"></div>
+    <div id="preview" class="hide">
+      <p class="muted">同じ明細の行は、ファイル内での出現件数を使って照合します。</p>
+      <details open><summary>追加予定の明細</summary><div class="previewRows" id="previewRows"></div></details>
+      <div class="actions"><button id="commitCsv">確認した明細を取り込む</button><button id="cancelCsv" class="secondary">取消</button></div>
+    </div>
+    <div class="actions"><button id="exportCsv" class="secondary">取引・配当CSV出力</button></div>
+    <p class="muted">配当は手入力、またはひな形の列でCSV取込ができます。楽天証券の配当専用明細は列が確認でき次第対応します。</p>
+    <button id="dividendTemplate" class="secondary">配当CSVのひな形</button>
+  </div>
+  <div id="ledgerForm" class="panel hide">
+    <h2 id="entryTitle">明細の編集</h2>
+    <form id="entryForm">
+      <div class="grid" id="entryFields"></div>
+      <div class="actions"><button type="submit">保存</button><button id="cancelEntry" type="button" class="secondary">取消</button></div>
+      <div id="entryStatus" role="status"></div>
+    </form>
+  </div>
+  <div id="tradeListPanel" class="panel">
+    <h2>取引・入出金の履歴</h2>
+    <div class="row"><div><label for="manualKind">手入力の種類</label><select id="manualKind"><option value="jp">日本株</option><option value="us">米国株</option><option value="fund">投資信託</option><option value="mmf">外貨建MMF</option></select></div><button id="newTrade" class="secondary">取引を手入力</button></div>
+    <p class="muted">CSV取込期間より前の保有分は「開始残高」として数量と取得総額を入力できます。CSVに含まれる分と重ならない日付・数量を指定してください。</p>
+    <div class="grid">
+      <div><label for="tradeSearch">銘柄・口座・取引内容</label><input id="tradeSearch" type="search" placeholder="検索"></div>
+      <div><label for="kindFilter">種類</label><select id="kindFilter"></select></div>
+      <div><label for="tradeSort">並び順</label><select id="tradeSort"><option value="date">日付の新しい順</option><option value="symbol">銘柄順</option></select></div>
+    </div>
+    <div id="tradeList"></div>
+  </div>
+  <div id="positionsPanel" class="hide"><aside id="positionsAd" class="ad-slot" aria-label="広告枠">広告枠（配信準備中）</aside><div class="panel">
+    <h2>保有銘柄・銘柄別損益</h2>
+    <p class="muted">売買は受渡額と移動平均の取得金額で計算します。受渡額には手数料等が含まれます。総合損益は評価損益と売却損益、受取配当を合算し、手入力した譲渡益税を差し引きます。当日の評価額は手入力の時価・為替を使います。</p>
+    <div id="positions"></div>
+  </div></div>
+  <div id="dividendPanel" class="panel hide">
+    <div class="row"><h2>配当・分配金</h2><button id="newDividend">＋ 手入力</button></div>
+    <p class="muted">再投資の明細は取引画面に記録します。配当として集計する受取額はこの画面で登録できます。</p>
+    <div class="grid">
+      <div><label for="divMonth">配当カレンダーの月</label><input id="divMonth" type="month"></div>
+      <div><label for="divBasis">集計対象</label><select id="divBasis"><option value="net">税引後</option><option value="gross">税引前</option></select></div>
+    </div>
+    <div id="dividendTotals"></div>
+    <div id="dividendCalendar" class="calendar"></div>
+    <div id="dividendSymbols"></div>
+    <h3>配当履歴</h3>
+    <div id="dividendList"></div>
+  </div>
+</section>
+<section id="forecast" class="hide">
+  <div class="panel">
+    <h2>配当予想</h2>
+    <div class="grid">
+      <div><label for="forecastBasis">集計対象</label><select id="forecastBasis"><option value="net">税引後</option><option value="gross">税引前</option></select></div>
+      <div><label for="forecastCurrency">表示通貨</label><select id="forecastCurrency"><option value="JPY">円</option><option value="USD">米ドル</option></select></div>
+    </div>
+    <div id="forecastCards" class="grid forecast-cards"></div>
+    <p id="forecastWarnings" class="muted"></p>
+    <div class="actions"><button id="openDivActual" class="secondary">受取配当の記録・入力</button><button id="openGrowth" class="secondary">配当成長・目標</button></div>
+  </div>
+  <div class="panel hide" id="profileBox">
+    <h2 id="profileName"></h2>
+    <form id="profileForm">
+      <div class="grid">
+        <div><label for="profilePrice" id="profilePriceUnits">時価単価</label><input name="price" id="profilePrice" type="number" min="0" step="any" inputmode="decimal"></div>
+        <div><label for="profilePriceSource">時価の取得元</label><input name="priceSource" id="profilePriceSource" maxlength="500"></div><div><label for="profilePriceDate">時価の確認日</label><input name="priceDate" id="profilePriceDate" type="date"></div>
+        <div><label for="profileMethod">予想方法</label><select name="method" id="profileMethod"><option value="manual">年額を手入力</option><option value="trailing">過去12ヶ月の実績</option></select></div>
+        <div><label for="profileCurrency">配当の通貨</label><select name="currency" id="profileCurrency"><option value="JPY">円</option><option value="USD">米ドル</option></select></div>
+        <div><label for="profileAnnual">1単位あたりの年間配当</label><input name="annual" id="profileAnnual" type="number" min="0" step="any" inputmode="decimal"></div>
+        <div><label for="profileRecordDate">次回の配当権利確定日</label><input name="recordDate" id="profileRecordDate" type="date"></div><div><label for="profilePayDate">次回の支払予定日</label><input name="payDate" id="profilePayDate" type="date"></div><div><label for="profileMonths">支払予定月（回数）</label><input name="months" id="profileMonths" placeholder="3,6,9,12" maxlength="45"></div>
+      </div>
+      <p class="muted">株・ETFは1株あたり、円建て投資信託は1万口あたり、外貨建てMMFは1口あたりで入力します。無配の銘柄は年額に0を入力できます。</p>
+      <label for="profilePayments">過去の1単位あたり配当（税引前）</label>
+      <textarea name="payments" id="profilePayments" rows="3" maxlength="12000" placeholder="2026-03-31,1.25"></textarea>
+      <p class="muted">過去12ヶ月方式で使います。支払日と金額をコンマで区切り、1行に1回分を入力してください。</p>
+      <div class="grid">
+        <div><label for="profileSource">配当データの取得元</label><input name="source" id="profileSource" maxlength="500" placeholder="運用会社の分配金履歴など"></div>
+        <div><label for="profileUpdated">配当データの更新日</label><input name="updated" id="profileUpdated" type="date"></div>
+      </div>
+      <details><summary>税率を確認・変更</summary>
+        <div class="grid">
+          <div><label for="profileLocal">現地税（%）</label><input name="local" id="profileLocal" type="number" min="0" max="100" step="any"></div>
+          <div><label for="profileDomestic">国内税・課税口座（%）</label><input name="domestic" id="profileDomestic" type="number" min="0" max="100" step="any" placeholder="20.315"></div>
+          <div><label for="profileNisa">国内税・NISA（%）</label><input name="nisaDomestic" id="profileNisa" type="number" min="0" max="100" step="any" placeholder="0"></div>
+        </div>
+        <p class="muted">通常の米国株は現地10%。課税口座の国内税は現地税控除後に計算します。国内上場株のNISAは株式数比例配分方式を前提にします。投資信託・MMFの現地税は実際の条件に合わせて入力してください。</p>
+      </details>
+      <div class="actions"><button type="submit">時価・配当設定を保存</button><button type="button" id="closeProfile" class="secondary">閉じる</button></div>
+      <p id="profileStatus" role="status"></p>
+    </form>
+  </div>
+  <div class="panel">
+    <h2>次の1年分の配当設定</h2>
+    <div id="forecastPositions"></div>
+    <form id="fxForm"><label for="fxRate">換算レート（1米ドルあたり円）</label><input name="fx" id="fxRate" type="number" min="0" step="any" inputmode="decimal" placeholder="例：150">
+    <div class="actions"><button type="submit" class="secondary">手入力で保存</button><button type="button" id="fxRefresh" class="secondary">参考レートを取得</button></div>
+    <label class="fx-toggle"><input type="checkbox" id="fxAuto"> 起動時に日1回、Frankfurterの日次参考レートで更新</label>
+    <p id="fxStatus" role="status"></p></form>
+  </div>
+  <div class="panel">
+    <aside id="calendarAd" class="ad-slot" aria-label="広告枠">広告枠（配信準備中）</aside><h2>月別配当カレンダー</h2>
+    <p class="muted">年額を予定月に均等配分します。今年は受取済みの同銘柄・同口座・同月分を予想から外します。</p>
+    <div id="forecastCalendar"></div>
+  </div>
+  <div class="panel"><h2>年間配当の推移</h2><div id="divTrend" class="muted"></div></div>
+  <div class="panel">
+    <h2>配当目標</h2>
+    <p class="muted">来年の予想と比べます。目標額は円で保存します。</p>
+    <div class="actions" id="goalCandidates" aria-label="目標額の候補"></div>
+    <form id="divGoalForm">
+      <div class="grid">
+        <div><label for="divGoalName">目標名</label><input name="name" id="divGoalName" maxlength="80" required></div>
+        <div><label for="goalMode">目標額の入力単位</label><select name="mode" id="goalMode"><option value="year">年間</option><option value="month">月平均</option></select></div>
+        <div><label for="divGoalAmount" id="goalAmountLabel">年間の目標額（円）</label><input name="amount" id="divGoalAmount" type="number" min="1" step="1" inputmode="decimal" required></div>
+        <div><label for="divGoalAge">達成年齢（任意）</label><input name="age" id="divGoalAge" type="number" min="1" max="150" step="1" inputmode="numeric"></div>
+        <div class="wide-field"><label for="divGoalMonth">達成年月（任意）</label><input name="month" id="divGoalMonth" type="month"></div>
+      </div>
+      <div class="actions"><button type="submit">目標を保存</button><button type="reset" class="secondary">入力をクリア</button></div>
+    </form>
+    <p id="goalStatus" role="status"></p>
+    <div id="goalList"></div>
+  </div>
+  <div class="panel" id="growthPanel">
+    <h2>配当の成長記録</h2>
+    <div class="grid">
+      <div><label for="growthYear">表示年</label><select id="growthYear"></select></div>
+      <div><label for="growthAccount">口座</label><select id="growthAccount"><option value="">全口座</option><option value="nisa">NISA</option><option value="taxable">課税</option><option value="unknown">口座未分類</option></select></div>
+    </div>
+    <p class="muted">税引前・税引後と通貨は画面上部の設定を使います。過去年の月平均は年額を12で割り、今年の実績は今月までの月数で割ります。</p>
+    <div id="growthSummary"></div>
+    <h3>月平均配当の推移</h3><div id="growthChart"></div>
+    <details><summary>銘柄別の受取履歴</summary><div id="growthSymbols"></div></details>
+    <details id="growthDetails"><summary>買い増し・増配・減配の影響を記録</summary>
+      <p class="muted">年間換算の影響を記録します。買い増しは増えた株数×変更前の年額、増配・減配は対象株数×1株あたりの年額差です。両方を同時に記録する場合、増配・減配には買い増し後の株数を入力してください。</p>
+      <form id="growthForm">
+        <div class="grid">
+          <div><label for="impactDate">日付</label><input id="impactDate" name="date" type="date" required></div>
+          <div><label for="impactSymbol">銘柄名・コード</label><input id="impactSymbol" name="symbol" maxlength="120" required></div>
+          <div><label for="impactKind">内容</label><select id="impactKind" name="kind"><option value="buy">買い増し</option><option value="raise">増配</option><option value="cut">減配</option></select></div>
+          <div><label for="impactAccount">口座</label><select id="impactAccount" name="account"><option value="nisa">NISA</option><option value="taxable">課税</option><option value="unknown">口座未分類</option></select></div>
+          <div><label for="impactCur">配当の通貨</label><select id="impactCur" name="currency"><option value="JPY">円</option><option value="USD">米ドル</option></select></div>
+          <div><label for="impactShares" id="impactSharesLabel">買い増し株数</label><input id="impactShares" name="shares" type="number" min="0.000001" step="any" inputmode="decimal" required></div>
+          <div><label for="impactBefore">変更前の1株年額（税引前）</label><input id="impactBefore" name="before" type="number" min="0" step="any" inputmode="decimal" required></div>
+          <div id="impactAfterBox" class="hide"><label for="impactAfter">変更後の1株年額（税引前）</label><input id="impactAfter" name="after" type="number" min="0" step="any" inputmode="decimal"></div>
+          <div><label for="impactTax">税引後の受取割合（%・任意）</label><input id="impactTax" name="retention" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="例：90"></div>
+          <div><label for="impactFx">記録時の為替（円 / 米ドル・任意）</label><input id="impactFx" name="fx" type="number" min="0" step="any" inputmode="decimal"></div>
+        </div>
+        <div class="actions"><button>影響を保存</button><button type="reset" class="secondary">入力をクリア</button></div>
+        <p id="impactStatus" role="status"></p>
+      </form>
+    </details>
+    <div id="growthEvents"></div>
+  </div>
+</section>
+<section id="planning" class="hide">
+  <div class="panel">
+    <h2>買い増し候補</h2>
+    <p class="muted">目標株価または目標利回りを登録すると、手入力した時価と比較できます。</p>
+    <div class="actions"><button id="newCandidate">候補を追加</button><button id="newSimulation" class="secondary">未保有銘柄を試算</button></div>
+    <div id="candidateList"></div>
+  </div>
+  <div class="panel hide" id="candidateEditor">
+    <h2>候補の登録・編集</h2>
+    <form id="candidateForm">
+      <div class="grid">
+        <div><label for="candidateKind">市場</label><select id="candidateKind" name="kind"><option value="jp">日本株（円）</option><option value="us">米国株・ETF（米ドル）</option></select></div>
+        <div><label for="candidateSymbol">銘柄コード</label><input id="candidateSymbol" name="symbol" maxlength="30" required></div>
+        <div><label for="candidateName">銘柄名</label><input id="candidateName" name="name" maxlength="120" required></div>
+        <div><label for="candidatePriority">優先順位</label><select id="candidatePriority" name="priority"><option value="1">高</option><option value="2" selected>中</option><option value="3">低</option></select></div>
+        <div><label for="candidatePrice">現在株価</label><input id="candidatePrice" name="price" type="number" inputmode="decimal" min="0" step="any"></div>
+        <div><label for="candidateDate">現在株価の確認日</label><input id="candidateDate" name="priceDate" type="date"></div>
+        <div><label for="candidateAnnual">年間予想配当（1株・税引前）</label><input id="candidateAnnual" name="annual" type="number" inputmode="decimal" min="0" step="any"></div>
+        <div><label for="candidateSource">株価・配当の出典</label><input id="candidateSource" name="source" maxlength="300"></div>
+        <div><label for="candidateTarget">目標購入株価</label><input id="candidateTarget" name="target" type="number" inputmode="decimal" min="0" step="any"></div>
+        <div><label for="candidateYield">目標配当利回り（%）</label><input id="candidateYield" name="yield" type="number" inputmode="decimal" min="0" step="any"></div>
+        <div><label for="candidateQty">購入予定株数</label><input id="candidateQty" name="qty" type="number" inputmode="numeric" min="1" step="1"></div>
+      </div>
+      <p id="candidateEstimate" aria-live="polite"></p>
+      <label for="candidateNote">メモ</label><textarea id="candidateNote" name="note" rows="2" maxlength="1500"></textarea>
+      <div class="actions"><button>候補を保存</button><button type="button" id="closeCandidate" class="secondary">閉じる</button></div>
+      <p id="candidateStatus" role="status"></p>
+    </form>
+  </div>
+  <div class="panel hide" id="simulationPanel">
+    <h2>買い増しシミュレーション</h2>
+    <p class="muted">入力と計算は試算画面の中だけで扱います。</p>
+    <form id="simForm">
+      <label for="simSymbol">試算対象</label><select id="simSymbol" name="symbol"></select>
+      <div id="simUnheld" class="grid">
+        <div><label for="simKind">未保有銘柄の市場</label><select name="kind" id="simKind"><option value="jp">日本株（円）</option><option value="us">米国株・ETF（米ドル）</option></select></div>
+        <div><label for="simCode">未保有銘柄のコード（任意）</label><input name="code" id="simCode" maxlength="30"></div>
+      </div>
+      <div class="grid">
+        <div><label for="simPrice">購入予定株価</label><input name="price" id="simPrice" type="number" inputmode="decimal" min="0" step="any"></div>
+        <div><label for="simCurrent">現在株価</label><input name="current" id="simCurrent" type="number" inputmode="decimal" min="0" step="any"></div>
+        <div><label for="simFee">手数料（合計）</label><input name="fee" id="simFee" type="number" inputmode="decimal" min="0" step="any"></div>
+        <div><label for="simMode">株数の入力方法</label><select name="mode" id="simMode"><option value="shares">予定株数</option><option value="budget">購入予算から計算</option></select></div>
+        <div id="simQtyBox"><label for="simQty">購入予定株数</label><input name="qty" id="simQty" type="number" inputmode="numeric" min="1" step="1" value="1"></div>
+        <div id="simBudgetBox" class="hide"><label for="simBudget">購入予算</label><input name="budget" id="simBudget" type="number" inputmode="decimal" min="0" step="any"><label for="simBudgetCur">予算の通貨</label><select name="budgetCur" id="simBudgetCur"><option value="JPY">円</option><option value="USD">米ドル</option></select></div>
+        <div><label for="simAnnual">年間予想配当（1株・税引前）</label><input name="annual" id="simAnnual" type="number" inputmode="decimal" min="0" step="any"></div>
+        <div id="simFxBox"><label for="simFx">為替（1米ドルあたり円）</label><input name="fx" id="simFx" type="number" inputmode="decimal" min="0" step="any"></div>
+        <div><label for="simAccount">買い増し分の口座</label><select name="account" id="simAccount"><option value="nisa">NISA</option><option value="taxable" selected>課税</option></select></div>
+        <div><label for="simBasis">配当の表示</label><select name="basis" id="simBasis"><option value="gross">税引前</option><option value="net">税引後の概算</option></select></div>
+        <div class="wide-field"><label for="simFunding">購入資金</label><select name="funding" id="simFunding"><option value="cash">預り金を使う</option><option value="new">資金を追加する</option></select></div>
+      </div>
+      <p id="simCurrency" class="muted"></p>
+    </form>
+    <div id="simResult" aria-live="polite"></div>
+    <div class="actions"><button id="closeSimulation" class="secondary">試算を閉じる</button></div>
+  </div>
+</section>
+
+<section id="settings" class="hide"><div class="panel"><h2>データ管理</h2><div class="notice">ブラウザの保存データを消すと記録が消える場合があります。定期的にJSONバックアップを保存してください。スマホとPCは自動同期しません。</div><div class="actions"><button id="backup">JSONバックアップ保存</button><button id="restoreBtn" class="secondary">JSONから復元</button></div><input type="file" id="restore" accept=".json,application/json" class="hide"><div id="restoreMsg" role="status"></div><p class="muted">Free版で作成したバックアップを復元できます。</p></div><div class="panel"><h2>バージョン情報</h2><p class="muted">Ver.4。楽天証券の取引CSVと対応するJSONバックアップを読み込めます。</p></div><div class="panel"><h2>プライバシーと免責</h2>
+<p>資産・取引・配当・候補・目標はこのブラウザに保存します。CSVとJSONはブラウザ内で処理します。共有端末ではバックアップの保管場所にご注意ください。</p>
+<p>為替の参考レート取得を使うと、Frankfurterに米ドル・円の組み合わせを問い合わせます。資産データは送信しません。<span class="personal-only">本人専用版はアカウント認証が必要です。</span>Free版の広告枠は準備中です。現在、広告サービスへの通信は発生しません。</p>
+<p>本アプリは記録と試算の補助です。株価・配当・為替には更新の遅れや入力誤差があり、税引後の予想額は概算です。取引・税務の判断には証券会社の明細や発行元の情報をご確認ください。</p>
+<details><summary>ホーム画面に追加する</summary><p>GalaxyのChromeでこのページを開き、メニューから「ホーム画面に追加」を選びます。WindowsのChromeまたはEdgeでも、メニューにアプリのインストールが表示される場合は追加できます。利用時は同じブラウザをお使いください。</p></details>
+</div></section></main><nav><button data-tab="home" class="active">⌂<div>ホーム</div></button><button data-tab="assets">＋<div>資産入力</div></button><button data-tab="planning">◇<div>買い増し</div></button><button data-tab="trades">⇄<div>取引・配当</div></button><button data-tab="forecast">◷<div>配当予想</div></button><button data-tab="settings">⚙<div>設定</div></button></nav><script>
+(() => {
+'use strict';
+const IS_FREE = document.documentElement.dataset.edition === 'free';
+const KEY = IS_FREE ? 'bside-invest-log-free-v4' : 'bside-invest-log-v2';
+const LEGACY = IS_FREE ? null : 'bside-invest-log-v1';
+const APP = IS_FREE ? 'bside-invest-log-free' : 'bside-invest-log';
+const impactLabels = {buy:'買い増し',raise:'増配',cut:'減配'};
+const accountNames = {nisa:'NISA',taxable:'課税',unknown:'口座未分類'};
+const TYPES = [['us','🇺🇸 米国株'],['jp','🇯🇵 日本株'],['fund','📈 投資信託'],['mmf','💵 外貨建MMF'],['usd','💲 米ドル預り金'],['jpy','🏦 円預り金']];
+const KINDS = {jp:'日本株',us:'米国株',fund:'投資信託',mmf:'外貨建MMF',cash:'入出金',dividend:'配当・分配金'};
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString('ja-JP',{maximumFractionDigits:8});
+const yen = n => '¥' + fmt(Math.round(n));
+const empty = () => Object.fromEntries(TYPES.map(([key]) => [key,0]));
+const uid = () => typeof crypto.randomUUID === 'function' ? crypto.randomUUID() : Date.now() + '-' + Math.random();
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const text = (value, max = 500) => {
+  if (typeof value !== 'string' || value.length > max) throw Error('文字データが不正です');
+  return value;
+};
+const number = value => {
+  if (value === null) return null;
+  if (!Number.isFinite(value) || Math.abs(value) > 1e15) throw Error('数値が不正です');
+  return value;
+};
+const today = () => new Date(Date.now() - new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+const money = (value, currency) => value == null ? '―' : (currency === 'USD' ? '$' : '¥') + fmt(value);
+const status = (id, message, error = false) => {
+  $(id).textContent = message;
+  $(id).className = error ? 'error' : 'muted';
+};
+function dateValue(value) {
+  const s = String(value ?? '').normalize('NFKC').trim()
+    .replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3')
+    .replace(/[\/年月]/g,'-').replace(/日$/,'');
+  const match = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s);
+  if (!match || Number(match[1]) < 1000) throw Error('日付を確認してください');
+  const day = [match[1], match[2].padStart(2,'0'), match[3].padStart(2,'0')].join('-');
+  const parsed = new Date(day+'T00:00:00Z');
+  if (!Number.isFinite(+parsed) || parsed.toISOString().slice(0,10) !== day) throw Error('日付を確認してください');
+  return day;
+}
+function record(raw) {
+  if (!raw || !raw.id || !raw.values) throw Error('資産履歴の形式が不正です');
+  const values = empty();
+  for (const [key] of TYPES) {
+    const n = raw.values[key];
+    if (!Number.isFinite(n) || n < 0 || n > 1e13) throw Error('資産額が不正です');
+    values[key] = n;
+  }
+  return {id:text(raw.id),date:dateValue(raw.date),values,createdAt:text(raw.createdAt ?? '')};
+}
+const stringFields = ['symbol','name','account','operation','method','note'];
+const numericFields = ['quantity','price','fee','tax','otherFee','amountJpy','amountUsd','rate','points','gross','net','gainTaxJpy'];
+function entry(raw) {
+  if (!raw || !raw.id || !Object.hasOwn(KINDS,raw.kind) || !['','JPY','USD'].includes(raw.currency)) throw Error('明細の形式が不正です');
+  const newEntry = {
+    id:text(raw.id), kind:raw.kind, date:dateValue(raw.date),
+    settled:raw.settled ? dateValue(raw.settled) : '', currency:raw.currency,
+    fingerprint:text(raw.fingerprint ?? '',10000), occurrence:raw.occurrence ?? 0
+  };
+  if (!Number.isSafeInteger(newEntry.occurrence) || newEntry.occurrence < 0 || Boolean(newEntry.fingerprint) !== Boolean(newEntry.occurrence)) throw Error('取込識別子が不正です');
+  for (const key of stringFields) newEntry[key] = text(raw[key] ?? '');
+  for (const key of numericFields) newEntry[key] = number(raw[key] ?? null);
+  if (raw.kind === 'dividend' && (!raw.currency || !newEntry.name ||
+    (newEntry.gross === null && newEntry.net === null) || newEntry.gross < 0 || newEntry.net < 0 ||
+    (newEntry.gross !== null && newEntry.net !== null && newEntry.net > newEntry.gross))) throw Error('配当の銘柄、通貨、税引前・税引後の金額を確認してください');
+  if (newEntry.gainTaxJpy < 0) throw Error('譲渡益税は0以上で入力してください');
+  return newEntry;
+}
+function unique(rows, key) {
+  if (new Set(rows.map(key)).size !== rows.length) throw Error('重複した識別子があります');
+}
+function marker(raw) {
+  if (!raw || !raw.fingerprint || !Number.isSafeInteger(raw.occurrence) || raw.occurrence < 1) throw Error('取込履歴が不正です');
+  return {fingerprint:text(raw.fingerprint,10000),occurrence:raw.occurrence};
+}
+const importKey = row => JSON.stringify([row.fingerprint,row.occurrence]);
+function validateState(raw) {
+  const result = {records:raw.records.map(record),entries:raw.entries.map(entry),deleted:raw.deleted.map(marker),analytics:analyticsData(raw.analytics)};
+  unique(result.records, r => r.id);
+  unique(result.entries, r => r.id);
+  unique([...result.entries.filter(r => r.fingerprint),...result.deleted], importKey);
+  return result;
+}
+
+let state = {records:[],entries:[],deleted:[],analytics:analyticsData()};
+let baseline;
+let legacyBaseline;
+let readOnly = false;
+try {
+  baseline = localStorage.getItem(KEY);
+  if (baseline === null && LEGACY) legacyBaseline = localStorage.getItem(LEGACY);
+  state = validateState(baseline === null ?
+    {records:JSON.parse(legacyBaseline ?? '[]'),entries:[],deleted:[]} : JSON.parse(baseline));
+} catch {
+  readOnly = true;
+  alert('保存データを読み込めませんでした。設定からJSONバックアップで復元できます。');
+}
+function persist(next, recover = false) {
+  if (readOnly && !recover) throw Error('保存データを保護しています');
+  if (localStorage.getItem(KEY) !== baseline ||
+      (baseline === null && LEGACY && localStorage.getItem(LEGACY) !== legacyBaseline)) throw Error('別の画面で保存データが更新されました。画面を開き直してください');
+  const encoded = JSON.stringify(next);
+  localStorage.setItem(KEY,encoded);
+  baseline = encoded;
+  state = next;
+  readOnly = false;
+}
+function download(name, data, type) {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([data], {type}));
+  link.download = name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href),3000);
+}
+const sum = values => Object.values(values).reduce((a,b) => a+b,0);
+function renderAssets() {
+  const all = [...state.records].reverse().sort((a,b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt));
+  const last = all[0], values = last?.values ?? empty(), total = sum(values);
+  $('total').textContent = yen(total);
+  $('updated').textContent = last ? '最終記録日：'+last.date : 'まだ記録がありません';
+  $('tiles').innerHTML = TYPES.map(([key,name]) => `<div class="tile"><div class="muted">${name}</div><strong>${yen(values[key])}</strong></div>`).join('');
+  $('mix').innerHTML = TYPES.filter(([key]) => values[key]>0).map(([key,name]) => {
+    const fraction = values[key]/total*100;
+    return `<div class="row" style="margin:8px 0"><span class="muted">${name}</span><strong>${fraction.toFixed(1)}%</strong></div><div class="bar"><div style="width:${fraction}%"></div></div>`;
+  }).join('');
+  const assetGoal = Number(document.documentElement.dataset.assetTarget ?? 0);
+  if (assetGoal > 0) {
+    $('goalAmount').textContent = yen(total)+' / '+yen(assetGoal);
+    $('goalPercent').textContent = (total/assetGoal*100).toFixed(1)+'%';
+    $('goalBar').style.width = Math.min(100,total/assetGoal*100)+'%';
+  }
+  renderAssetTrend(all);
+  const days = new Map();
+  for (const row of all) days.set(row.date,(days.get(row.date) ?? 0)+1);
+  const shown = new Map();
+  const items = all.map(row => {
+    const index = (shown.get(row.date) ?? 0)+1;
+    shown.set(row.date,index);
+    const n = days.get(row.date);
+    const label = n > 1 ? `<span class="muted"> · ${index === 1 ? '当日の最新' : '当日の記録 '+(n-index+1)}</span>` : '';
+    return `<div class="history"><div class="row"><div><strong>${row.date}</strong>${label}<div class="muted">${yen(sum(row.values))}</div></div><div class="actions" style="margin:0"><button class="secondary" data-edit="${esc(row.id)}">編集</button><button class="danger" data-delete="${esc(row.id)}">削除</button></div></div></div>`;
+  });
+  $('recent').innerHTML = items.slice(0,5).join('') || '<p class="muted">まだ履歴がありません</p>';
+  $('historyList').innerHTML = items.join('') || '<p class="muted">まだ履歴がありません</p>';
+}
+let editing = null;
+function setForm(row) {
+  $('date').value = row?.date ?? today();
+  for (const [key] of TYPES) $(key).value = row?.values[key] ?? 0;
+  editing = row?.id ?? null;
+  $('save').textContent = editing ? 'この履歴を更新' : 'この内容で履歴を保存';
+  status('saveMsg','');
+}
+function tab(target) {
+  for (const id of ['home','assets','history','trades','forecast','planning','settings']) $(id).classList.toggle('hide',id !== target);
+  document.querySelectorAll('nav button').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === target);
+    if (b.dataset.tab === target) b.setAttribute('aria-current','page');
+    else b.removeAttribute('aria-current');
+  });
+  if (target === 'forecast') forecastSummary();
+  if (target !== 'forecast') $('profileBox').classList.add('hide');
+  if (target === 'forecast') updateForecastAd();
+  if (target === 'planning') renderCandidates();
+  window.scrollTo(0,0);
+}
+$('fields').innerHTML = TYPES.map(([key,name]) => `<label for="${key}">${name}（円）</label><input id="${key}" type="number" min="0" max="10000000000000" step="1" inputmode="numeric" value="0">`).join('');
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  if (b.dataset.tab === 'assets') setForm(null);
+  tab(b.dataset.tab);
+});
+$('save').onclick = () => {
+  if ($('assets').classList.contains('hide')) return;
+  try {
+    const date = dateValue($('date').value);
+    const values = empty();
+    for (const [key,name] of TYPES) {
+      const value = $(key).value.trim();
+      if (!/^\d+$/.test(value) || Number(value)>1e13) throw Error(name+'の金額を確認してください');
+      values[key] = Number(value);
+    }
+    const old = state.records.find(row => row.id === editing);
+    if (editing && !old) throw Error('編集対象がありません');
+    const row = old ? {...old,date,values} : {id:uid(),date,values,createdAt:new Date().toISOString()};
+    const records = old ? state.records.map(r => r.id === old.id ? row : r) : [...state.records,row];
+    persist({...state,records});
+    renderAssets();
+    setForm(null);
+    tab('home');
+  } catch (error) {
+    status('saveMsg','保存できません。'+error.message,true);
+  }
+};
+document.addEventListener('click', event => {
+  const edit = event.target.closest('[data-edit]');
+  const del = event.target.closest('[data-delete]');
+  if (!edit && !del) return;
+  const row = state.records.find(x => x.id === (edit?.dataset.edit ?? del.dataset.delete));
+  if (!row) return;
+  if (edit) {
+    setForm(row);
+    tab('assets');
+    return;
+  }
+  if (!confirm(row.date+' '+yen(sum(row.values))+' の履歴を削除しますか？')) return;
+  try {
+    persist({...state,records:state.records.filter(x => x.id !== row.id)});
+    renderAssets();
+  } catch (error) {
+    alert('削除できません。'+error.message);
+  }
+});
+$('backup').onclick = () => download('bside-invest-log-backup-'+today()+'.json',
+  JSON.stringify({app:APP,version:4,exportedAt:new Date().toISOString(),...state},null,2),'application/json');
+
+function mergeState(incoming) {
+  const records = new Map(state.records.map(row => [row.id,row]));
+  const entries = new Map(state.entries.map(row => [row.id,row]));
+  const seen = new Set([...state.entries.filter(row => row.fingerprint),...state.deleted].map(importKey));
+  let conflicts = 0;
+  for (const row of incoming.records) {
+    const existing = records.get(row.id);
+    if (!existing) records.set(row.id,row);
+    else if (JSON.stringify(existing) !== JSON.stringify(row)) conflicts++;
+  }
+  for (const row of incoming.entries) {
+    const existing = entries.get(row.id);
+    if (existing && JSON.stringify(existing) === JSON.stringify(row)) continue;
+    if (existing || (row.fingerprint && seen.has(importKey(row)))) {
+      conflicts++;
+      continue;
+    }
+    entries.set(row.id,row);
+    if (row.fingerprint) seen.add(importKey(row));
+  }
+  const deleted = [...state.deleted];
+  for (const row of incoming.deleted) {
+    if (seen.has(importKey(row))) continue;
+    deleted.push(row);
+    seen.add(importKey(row));
+  }
+  return {next:{records:[...records.values()],entries:[...entries.values()],deleted,analytics:mergeAnalytics(state.analytics,incoming.analytics)},conflicts};
+}
+$('restoreBtn').onclick = () => $('restore').click();
+$('restore').onchange = async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    if (file.size > 20e6) throw Error('ファイルが大きすぎます');
+    const raw = JSON.parse(await file.text());
+    if (raw?.app !== APP || !(IS_FREE ? [4] : [1,2,3,4]).includes(raw.version)) throw Error('投資ログのバックアップを選んでください');
+    const incoming = validateState(raw.version === 1 ? {...raw,entries:[],deleted:[]} : raw);
+    const {next,conflicts} = mergeState(incoming);
+    const addAssets = next.records.length - state.records.length;
+    const addEntries = next.entries.length - state.entries.length;
+    const message = `資産履歴 ${addAssets}件、明細 ${addEntries}件を追加します。` +
+      (conflicts ? ` 内容が異なる同一記録 ${conflicts}件は端末側を優先します。` : '');
+    const recovery = readOnly ? '読み込めない保存データをバックアップから復旧します。' : '';
+    if (!confirm(recovery + message)) return;
+    persist(next,readOnly);
+    renderAssets();
+    renderLedger();
+    clearPreview();
+    closeEntry();
+    $('fxRate').value = state.analytics.fx ?? '';
+    $('fxAuto').checked = state.analytics.fxAuto;
+    $('closeProfile').click();
+    status('restoreMsg','復元しました。'+message);
+  } catch (error) {
+    status('restoreMsg','復元できません。'+error.message,true);
+  } finally {
+    event.target.value = '';
+  }
+};
+
+const normalize = value => value.normalize('NFKC').trim();
+function csvRows(source) {
+  const rows = [];
+  let row = [], cell = '', mode = 'start';
+  for (let i=0;i<source.length;i++) {
+    const char = source[i];
+    if (mode === 'quoted') {
+      if (char === '"' && source[i+1] === '"') { cell += '"'; i++; }
+      else if (char === '"') mode = 'closed';
+      else cell += char;
+      continue;
+    }
+    if (char === ',' || char === '\r' || char === '\n') {
+      row.push(cell);
+      cell = '';
+      mode = 'start';
+      if (char === ',') continue;
+      rows.push(row);
+      row = [];
+      if (char === '\r' && source[i+1] === '\n') i++;
+      continue;
+    }
+    if (char === '"' && mode === 'start') mode = 'quoted';
+    else {
+      if (mode === 'closed' || char === '"') throw Error('CSVの引用符を確認してください');
+      mode = 'plain';
+      cell += char;
+    }
+  }
+  if (mode === 'quoted') throw Error('CSVの引用符が閉じられていません');
+  if (row.length || cell || mode === 'closed') rows.push([...row,cell]);
+  return rows;
+}
+function csvNumber(raw = '') {
+  if (['','-','―','－'].includes(raw)) return null;
+  if (!/^[+-]?(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(raw)) throw Error('金額または数量の書式が不正です');
+  return number(Number(raw.replaceAll(',','')));
+}
+function currency(raw) {
+  if (/^(円|JPY)$/.test(raw)) return 'JPY';
+  if (/^(USドル|米ドル|USD)$/.test(raw)) return 'USD';
+  if (['','-'].includes(raw)) return '';
+  throw Error('未対応の決済通貨です');
+}
+const headers = {
+  jp:['約定日','受渡日','銘柄コード','銘柄名','口座区分','取引区分','売買区分','数量[株]','単価[円]','手数料[円]','税金等[円]','諸費用[円]','受渡金額[円]'],
+  us:['約定日','受渡日','ティッカー','銘柄名','口座','取引区分','売買区分','決済通貨','数量[株]','単価[USドル]','手数料[USドル]','税金[USドル]','為替レート','受渡金額[円]','受渡金額[USドル]'],
+  fund:['約定日','受渡日','ファンド名','口座','取引','買付方法','数量[口]','単価','経費','為替レート','受付金額[現地通貨]','受渡金額/(ポイント利用)[円]','決済通貨'],
+  cash:['入出金日','入金額[円]','出金額[円]','内容','出金先'],
+  dividend:['受取日','銘柄コード','銘柄名','口座','通貨','税引前','税引後','メモ']
+};
+function fromRow(kind, get) {
+  const amount = key => csvNumber(get(key));
+  if (kind === 'cash') {
+    const incoming = amount('入金額[円]'), outgoing = amount('出金額[円]');
+    if (incoming === null && outgoing === null) throw Error('入出金額がありません');
+    if (incoming < 0 || outgoing < 0 || (incoming > 0 && outgoing > 0)) throw Error('入出金額を確認してください');
+    return {kind,date:get('入出金日'),name:get('内容'),operation:outgoing > 0 ? '出金' : '入金',currency:'JPY',
+      amountJpy:(incoming ?? 0)-(outgoing ?? 0),note:get('出金先')};
+  }
+  if (kind === 'dividend') {
+    return {kind,date:get('受取日'),symbol:get('銘柄コード'),name:get('銘柄名'),account:get('口座'),operation:'配当・分配金',
+      currency:currency(get('通貨')),gross:amount('税引前'),net:amount('税引後'),rate:amount('為替レート'),note:get('メモ')};
+  }
+  const common = {kind,date:get('約定日') || get('受渡日'),settled:get('受渡日'),name:get('銘柄名') || get('ファンド名')};
+  if (kind === 'fund') {
+    const cur = currency(get('決済通貨'));
+    const raw = get('受渡金額/(ポイント利用)[円]');
+    const [value,points] = raw.split('(');
+    const mmf = /MMF/i.test(common.name) && cur === 'USD';
+    return {...common,kind:mmf?'mmf':kind,currency:cur,account:get('口座'),operation:get('取引'),method:get('買付方法'),
+      quantity:amount('数量[口]'),price:amount('単価'),fee:amount('経費'),rate:amount('為替レート'),
+      amountJpy:csvNumber(value),points:points ? csvNumber(points.replace(/\)$/,'')) : null,
+      amountUsd:cur === 'USD' ? amount('受付金額[現地通貨]') : null};
+  }
+  const unit = kind === 'jp' ? '円' : 'USドル';
+  return {...common,account:get('口座区分') || get('口座'),symbol:get('銘柄コード') || get('ティッカー'),
+    operation:get('売買区分') || get('取引区分'),method:get('取引区分'),quantity:amount('数量[株]'),price:amount('単価['+unit+']'),
+    fee:amount('手数料['+unit+']'),tax:amount(kind === 'jp' ? '税金等[円]' : '税金[USドル]'),
+    otherFee:amount('諸費用[円]'),rate:amount('為替レート'),currency:kind === 'jp' ? 'JPY' : currency(get('決済通貨')),
+    amountJpy:amount('受渡金額[円]'),amountUsd:amount('受渡金額[USドル]'),note:get('信用区分') === '-' ? '' : get('信用区分')};
+}
+function parseFile(source) {
+  const rows = csvRows(source.replace(/^\uFEFF/,''));
+  let kind, columns, start;
+  for (let i=0;i<Math.min(rows.length,25);i++) {
+    const names = rows[i].map(normalize);
+    const key = Object.keys(headers).find(type => headers[type].every(column => names.includes(column)));
+    if (key) { kind = key; columns = names; start = i+1; break; }
+  }
+  if (!kind) throw Error('対応するCSVの見出しが見つかりません');
+  unique(columns, key => key);
+  const indices = new Map(columns.map((name,i) => [name,i]));
+  const entries = [], issues = [];
+  const counts = new Map();
+  for (let i=start;i<rows.length;i++) {
+    const cells = rows[i].map(normalize);
+    if (!cells.some(Boolean)) continue;
+    try {
+      if (cells.length !== columns.length) throw Error('列数が一致しません');
+      const get = key => cells[indices.get(key)] ?? '';
+      if (kind === 'fund' && !get('取引') && !get('ファンド名')) throw Error('銘柄と取引区分が空欄の補足行');
+      const data = fromRow(kind,get);
+      if (!data.name || !data.operation) throw Error('取引内容または銘柄が空欄です');
+      const fingerprint = JSON.stringify([kind,...columns.map((column,index) => [column,cells[index]]).sort((a,b) => a[0].localeCompare(b[0]))]);
+      const occurrence = (counts.get(fingerprint) ?? 0)+1;
+      const row = entry({...data,id:uid(),fingerprint,occurrence});
+      counts.set(fingerprint,occurrence);
+      entries.push(row);
+    } catch (error) {
+      issues.push(`明細 ${i-start+1} · ${error.message}`);
+    }
+  }
+  return {kind,entries,issues};
+}
+async function decodeFile(file) {
+  if (file.size > 10e6) throw Error('ファイルが大きすぎます');
+  const buffer = await file.arrayBuffer();
+  try { return new TextDecoder('utf-8',{fatal:true}).decode(buffer); }
+  catch { return new TextDecoder('shift_jis',{fatal:true}).decode(buffer); }
+}
+function selectNew(files) {
+  const seen = new Set([...state.entries.filter(row => row.fingerprint),...state.deleted].map(importKey));
+  let duplicates = 0;
+  const additions = [];
+  for (const file of files) {
+    for (const row of file.entries ?? []) {
+      const key = importKey(row);
+      if (seen.has(key)) { duplicates++; continue; }
+      seen.add(key);
+      additions.push(row);
+    }
+  }
+  return {additions,duplicates};
+}
+let previewFiles = [];
+let selectionVersion = 0;
+function clearPreview(clearStatus = true) {
+  selectionVersion++;
+  previewFiles = [];
+  $('csvFiles').value = '';
+  $('preview').classList.add('hide');
+  $('previewRows').replaceChildren();
+  if (clearStatus) status('csvStatus','');
+}
+function headline(row) {
+  return [row.symbol && row.symbol !== row.name ? row.symbol : '',row.name].filter(Boolean).join(' · ');
+}
+function amountLabel(row) {
+  if (row.kind === 'dividend') return money(row.net ?? row.gross,row.currency);
+  return [row.amountJpy === null ? '' : money(row.amountJpy,'JPY'),row.amountUsd === null ? '' : money(row.amountUsd,'USD')].filter(Boolean).join(' / ');
+}
+$('csvFiles').onchange = async event => {
+  const files = [...event.target.files];
+  clearPreview();
+  const token = selectionVersion;
+  if (!files.length) return;
+  status('csvStatus','CSVを確認しています…');
+  const results = await Promise.all(files.map(async file => {
+    try { return {name:file.name,...parseFile(await decodeFile(file))}; }
+    catch (error) { return {name:file.name,error:error.message}; }
+  }));
+  if (token !== selectionVersion) return;
+  previewFiles = results;
+  const {additions,duplicates} = selectNew(results);
+  const summary = `追加予定 ${additions.length}件 · 取込済み・重複 ${duplicates}件`;
+  const report = results.map(file => file.error ? `<p class="error">${esc(file.name)} · ${esc(file.error)}</p>` :
+    `<p class="muted">${esc(file.name)} · ${KINDS[file.kind]} ${file.entries.length}件 · 除外 ${file.issues.length}件</p>` +
+    (file.issues.length ? `<details><summary>除外した理由</summary><ul>${file.issues.map(issue => '<li>'+esc(issue)+'</li>').join('')}</ul></details>` : '')).join('');
+  $('csvStatus').innerHTML = '<p>'+summary+'</p>'+report;
+  if (!additions.length) return;
+  $('previewRows').innerHTML = additions.map(row => `<div class="history"><strong>${esc(headline(row))}</strong><div class="muted">${row.date} · ${KINDS[row.kind]} · ${esc(row.operation)} · ${esc(row.account)} · ${amountLabel(row)}${row.quantity === null ? '' : ' · 数量 '+fmt(row.quantity)}</div></div>`).join('');
+  $('preview').classList.remove('hide');
+};
+$('cancelCsv').onclick = () => clearPreview();
+$('commitCsv').onclick = () => {
+  try {
+    const {additions} = selectNew(previewFiles);
+    if (!additions.length) return;
+    persist({...state,entries:[...state.entries,...additions]});
+    clearPreview(false);
+    const line = document.createElement('p');
+    line.textContent = `${additions.length}件を取り込みました。`;
+    $('csvStatus').prepend(line);
+    renderLedger();
+  } catch (error) {
+    status('csvStatus','取り込めません。'+error.message,true);
+  }
+};
+function outputCsv(rows) {
+  return '\uFEFF'+rows.map(row => row.map(value => {
+    let cell = String(value ?? '');
+    if (typeof value === 'string' && /^[\s\u0000-\u001F]*[=+\-@]/.test(cell)) cell = "'"+cell;
+    return '"'+cell.replaceAll('"','""')+'"';
+  }).join(',')).join('\r\n')+'\r\n';
+}
+$('dividendTemplate').onclick = () => download('investment_log_dividend_template.csv',outputCsv([[...headers.dividend,'為替レート']]),'text/csv;charset=utf-8');
+$('exportCsv').onclick = () => {
+  const columns = ['日付','受渡日','種類','銘柄コード','銘柄名','口座','取引','方法','決済通貨','数量','単価','手数料','税金','その他費用','受渡・入出金額（円）','受渡・受付額（ドル）','為替レート','ポイント','税引前配当','税引後配当','譲渡益税（円・任意）','メモ'];
+  const rows = [...state.entries].sort(byDate).map(row => [row.date,row.settled,KINDS[row.kind],row.symbol,row.name,row.account,row.operation,row.method,row.currency,
+    ...numericFields.map(key => row[key]),row.note]);
+  download('investment_log_transactions_'+today()+'.csv',outputCsv([columns,...rows]),'text/csv;charset=utf-8');
+};
+
+const byDate = (a,b) => b.date.localeCompare(a.date);
+const ledgerLabels = {
+  date:'約定日・受取日',settled:'受渡日',symbol:'銘柄コード',name:'銘柄名・入出金内容',account:'口座',
+  operation:'取引内容',method:'取引方法',currency:'通貨',quantity:'数量',price:'単価',
+  fee:'手数料',tax:'税金',otherFee:'その他費用',amountJpy:'受渡・入出金額（円）',amountUsd:'受渡・受付額（ドル）',
+  rate:'為替レート',points:'ポイント',gross:'税引前',net:'税引後',gainTaxJpy:'譲渡益税（円・任意）',note:'メモ'
+};
+let editingEntry = null;
+function closeEntry() {
+  editingEntry = null;
+  $('ledgerForm').classList.add('hide');
+  status('entryStatus','');
+}
+function openEntry(row, kind = 'dividend') {
+  const manual = !row;
+  editingEntry = row ?? {id:uid(),kind,date:today(),currency:['us','mmf'].includes(kind) ? 'USD' : 'JPY',operation:kind === 'dividend' ? '配当・分配金' : '買付'};
+  $('entryTitle').textContent = manual ? (kind === 'dividend' ? '配当・分配金を登録' : '取引を登録') : '明細の編集';
+  const fields = editingEntry.kind === 'dividend' ? ['date','symbol','name','account','currency','gross','net','rate','note'] :
+    ['date','settled',...stringFields.filter(key => key !== 'note'),'currency',...numericFields.filter(key => !['gross','net'].includes(key)),'note'];
+  $('entryFields').innerHTML = fields.map(key => {
+    const value = editingEntry[key] ?? '';
+    let field;
+    if (key === 'currency') field = '<select id="field-currency" name="currency">'+
+      [['','未指定'],['JPY','円'],['USD','米ドル']].map(([code,label]) => `<option value="${code}" ${value === code?'selected':''}>${label}</option>`).join('')+'</select>';
+    else {
+      const options = numericFields.includes(key) ? 'type="number" step="any" inputmode="decimal"' : 'type="text" maxlength="500"';
+      field = `<input id="field-${key}" name="${key}" ${options} value="${esc(value)}" ${['date','name','operation'].includes(key)?'required':''}>`;
+    }
+    return `<div><label for="field-${key}">${ledgerLabels[key]}</label>${field}</div>`;
+  }).join('');
+  status('entryStatus','');
+  $('ledgerForm').classList.remove('hide');
+  $('ledgerForm').scrollIntoView({block:'start'});
+  $('field-date').focus({preventScroll:true});
+}
+$('entryForm').onsubmit = event => {
+  event.preventDefault();
+  if (!editingEntry) return;
+  try {
+    const updates = Object.fromEntries(new FormData(event.target));
+    for (const key in updates) {
+      updates[key] = updates[key].trim();
+      if (numericFields.includes(key)) updates[key] = csvNumber(updates[key]);
+    }
+    const updated = entry({...editingEntry,...updates});
+    const entries = state.entries.some(row => row.id === updated.id) ?
+      state.entries.map(row => row.id === updated.id ? updated : row) : [...state.entries,updated];
+    persist({...state,entries});
+    closeEntry();
+    renderLedger();
+    $(updated.kind === 'dividend' ? 'dividendPanel' : 'tradeListPanel').scrollIntoView({block:'start'});
+  } catch (error) {
+    status('entryStatus','保存できません。'+error.message,true);
+  }
+};
+$('cancelEntry').onclick = closeEntry;
+$('newDividend').onclick = () => openEntry(null);
+$('newTrade').onclick = () => openEntry(null,$('manualKind').value);
+document.addEventListener('click', event => {
+  const edit = event.target.closest('[data-entry-edit]');
+  const del = event.target.closest('[data-entry-delete]');
+  if (!edit && !del) return;
+  const row = state.entries.find(item => item.id === (edit?.dataset.entryEdit ?? del.dataset.entryDelete));
+  if (!row) return;
+  if (edit) { openEntry(row); return; }
+  if (!confirm(row.date+' '+headline(row)+' の明細を削除しますか？')) return;
+  try {
+    const deleted = row.fingerprint ? [...state.deleted,marker(row)] : state.deleted;
+    persist({...state,entries:state.entries.filter(item => item.id !== row.id),deleted});
+    if (editingEntry?.id === row.id) closeEntry();
+    renderLedger();
+  } catch (error) {
+    alert('削除できません。'+error.message);
+  }
+});
+function showList(target, rows) {
+  $(target).innerHTML = rows.map(row => {
+    const meta = [row.date,KINDS[row.kind],row.kind === 'dividend' ? (row.date > today() ? '受取日前' : '') : row.operation,row.account,
+      row.quantity === null ? '' : '数量 '+fmt(row.quantity),amountLabel(row),row.note].filter(Boolean).map(esc).join(' · ');
+    return `<div class="history"><div class="row"><div class="entry-title"><strong>${esc(headline(row))}</strong><div class="muted entry-meta">${meta}</div></div><div class="actions" style="margin:0"><button class="secondary" data-entry-edit="${esc(row.id)}">編集</button><button class="danger" data-entry-delete="${esc(row.id)}">削除</button></div></div></div>`;
+  }).join('') || '<p class="muted">該当する明細はありません。</p>';
+}
+function renderTradeList() {
+  const query = normalize($('tradeSearch').value).toLowerCase();
+  const kind = $('kindFilter').value;
+  const rows = state.entries.filter(row => row.kind !== 'dividend' && (!kind || row.kind === kind) &&
+    [headline(row),row.account,row.operation,row.note].join(' ').toLowerCase().includes(query));
+  const bySymbol = (a,b) => headline(a).localeCompare(headline(b),'ja') || byDate(a,b);
+  showList('tradeList',rows.sort($('tradeSort').value === 'symbol' ? bySymbol : byDate));
+}
+function positionCurrency(row) {
+  return ['us','mmf'].includes(row.kind) ? 'USD' : row.currency || 'JPY';
+}
+function dividendAggregate(rows, basis) {
+  const totals = new Map();
+  let missing = 0;
+  for (const row of rows) {
+    if (row[basis] === null) {missing++; continue;}
+    totals.set(row.currency,(totals.get(row.currency) ?? 0)+row[basis]);
+  }
+  const values = ['JPY','USD'].filter(cur => totals.has(cur)).map(cur => money(totals.get(cur),cur));
+  return (values.join(' / ') || '―') + (missing ? '（金額未入力 '+missing+'件）' : '');
+}
+function renderDividends() {
+  const rows = receivedDividends().sort(byDate);
+  const month = $('divMonth').value || today().slice(0,7);
+  const year = month.slice(0,4);
+  const basis = $('divBasis').value;
+  const monthly = rows.filter(row => row.date.slice(0,7) === month);
+  const yearly = rows.filter(row => row.date.slice(0,4) === year);
+  $('dividendTotals').innerHTML = [[month+' 月別',monthly],[year+' 年間',yearly],['累計',rows]].map(([label,items]) =>
+    `<p class="ledgerSummary"><strong>${esc(label)}</strong>　${dividendAggregate(items,basis)}</p>`).join('');
+  const first = new Date(month+'-01T00:00:00Z');
+  const last = new Date(+first);
+  last.setUTCMonth(last.getUTCMonth()+1,0);
+  const payments = new Set(monthly.map(row => Number(row.date.slice(8))));
+  $('dividendCalendar').innerHTML = ['日','月','火','水','木','金','土'].map(day => '<strong>'+day+'</strong>').join('') +
+    '<span aria-hidden="true"></span>'.repeat(first.getUTCDay()) +
+    Array.from({length:last.getUTCDate()},(_,i) => payments.has(i+1) ?
+      `<span class="payday" aria-label="${i+1}日 配当あり">${i+1}●</span>` : '<span>'+(i+1)+'</span>').join('');
+  const groups = new Map();
+  for (const row of rows) {
+    const key = row.symbol || row.name;
+    if (!groups.has(key)) groups.set(key,[]);
+    groups.get(key).push(row);
+  }
+  $('dividendSymbols').innerHTML = groups.size ? '<h3>銘柄別累計</h3>'+[...groups.values()].map(items =>
+    `<p class="ledgerSummary">${esc(headline(items[0]))}　${dividendAggregate(items,basis)}</p>`).join('') : '';
+  showList('dividendList',state.entries.filter(row => row.kind === 'dividend').sort(byDate));
+}
+function renderLedger() {
+  renderTradeList();
+  renderPositions();
+  renderDividends();
+  forecastSummary();
+}
+$('kindFilter').innerHTML = '<option value="">すべて</option>'+Object.entries(KINDS)
+  .filter(([kind]) => kind !== 'dividend').map(([kind,label]) => `<option value="${kind}">${label}</option>`).join('');
+$('tradeSearch').oninput = $('kindFilter').onchange = $('tradeSort').onchange = renderTradeList;
+$('divMonth').value = today().slice(0,7);
+$('divMonth').onchange = $('divBasis').onchange = renderDividends;
+$('ledgerTabs').querySelectorAll('button').forEach(button => button.onclick = () => {
+  const target = button.dataset.ledger;
+  $('tradeListPanel').classList.toggle('hide',target !== 'list');
+  $('positionsPanel').classList.toggle('hide',target !== 'positions');
+  $('csvPanel').classList.toggle('hide',target !== 'list');
+  $('dividendPanel').classList.toggle('hide',target !== 'dividends');
+  $('ledgerTabs').querySelectorAll('button').forEach(tab => {
+    tab.classList.toggle('secondary',tab !== button);
+    tab.setAttribute('aria-pressed',String(tab === button));
+  });
+  closeEntry();
+});
+const investmentKinds = ['jp','us','fund','mmf'];
+const holdingOperations = {buy:['買付','積立','再投資','開始残高','買入','買い'], sell:['売付','解約','売却','売り','償還']};
+const normalizedSymbol = (kind, value) => {
+  const symbol = normalize(value).toUpperCase();
+  return kind === 'us' && symbol === 'SPLG' ? 'SPYM' : symbol;
+};
+const instrumentKey = row => JSON.stringify([row.kind, normalizedSymbol(row.kind,row.symbol || row.name)]);
+const groupKey = row => JSON.stringify([instrumentKey(row),normalize(row.account),positionCurrency(row)]);
+const accountType = value => /NISA|非課税|成長投資|つみたて投資/i.test(normalize(value)) ? 'nisa' :
+  /特定|一般|課税/.test(normalize(value)) ? 'taxable' : 'unknown';
+const goalCandidates = JSON.parse(document.documentElement.dataset.goalPresets ?? '[]');
+
+function nonnegative(value, limit = 1e15) {
+  if (value === null || value === undefined) return null;
+  if (!Number.isFinite(value) || value < 0 || value > limit) throw Error('金額または率を確認してください');
+  return value;
+}
+function analyticsData(raw = {}) {
+  const fx = nonnegative(raw.fx);
+  if (fx === 0) throw Error('為替レートは0より大きくしてください');
+  const goals = (raw.goals ?? []).map(x => goalData({id:text(x.id),name:text(x.name,80),amount:nonnegative(x.amount),age:x.age,month:x.month}));
+  if (goals.some(x => !x.id || !x.name || !(x.amount > 0))) throw Error('配当目標を確認してください');
+  const profiles = (raw.profiles ?? []).map(x => {
+    const months = x.months.map(m => {
+      if (!Number.isInteger(m) || m < 1 || m > 12) throw Error('支払予定月を確認してください');
+      return m;
+    });
+    unique(months,m => m);
+    if (!['manual','trailing'].includes(x.method) || !['JPY','USD'].includes(x.currency)) throw Error('配当設定を確認してください');
+    return {key:text(x.key,1200),currency:x.currency,months:months.sort((a,b) => a-b),method:x.method,
+      annual:nonnegative(x.annual),local:nonnegative(x.local,100),domestic:nonnegative(x.domestic,100),nisaDomestic:nonnegative(x.nisaDomestic,100),
+      price:nonnegative(x.price),priceDate:x.priceDate ? dateValue(x.priceDate) : '',
+      priceSource:text(x.priceSource ?? ''),
+      recordDate:x.recordDate ? dateValue(x.recordDate) : '',payDate:x.payDate ? dateValue(x.payDate) : '',
+      source:text(x.source ?? ''),updated:x.updated ? dateValue(x.updated) : '',
+      payments:x.payments.map(p => {
+        const amount = nonnegative(p.amount);
+        if (amount === null) throw Error('1単位あたりの配当履歴を確認してください');
+        return {date:dateValue(p.date),amount};
+      })};
+  });
+  unique(profiles,x => x.key);
+  unique(goals,x => x.id);
+  const candidates = (raw.candidates ?? []).map(candidateData);
+  const impacts = (raw.impacts ?? []).map(impactData);
+  unique(candidates,x => x.id);
+  unique(impacts,x => x.id);
+  const fxFetched = raw.fxFetched ? text(raw.fxFetched,40) : '';
+  if (fxFetched && !Number.isFinite(Date.parse(fxFetched))) throw Error('為替取得日時が不正です。');
+  return {fx,goals,profiles,candidates,impacts,fxDate:raw.fxDate ? dateValue(raw.fxDate) : '',
+    fxAuto:raw.fxAuto === true,fxFeed:raw.fxFeed === true,fxFetched};
+}
+function mergeAnalytics(existing,incoming) {
+  const merge = (left,right,key) => [...left,...right.filter(item => !left.some(current => current[key] === item[key]))];
+  const candidates = [...existing.candidates];
+  for (const item of incoming.candidates) {
+    if (!candidates.some(row => row.id === item.id || instrumentKey(row) === instrumentKey(item))) candidates.push(item);
+  }
+  return {
+    candidates,impacts:merge(existing.impacts,incoming.impacts,'id'),
+    fxAuto:existing.fxAuto,fxFeed:existing.fx === null ? incoming.fxFeed : existing.fxFeed,
+    fxFetched:existing.fx === null ? incoming.fxFetched : existing.fxFetched,
+    fx:existing.fx ?? incoming.fx, fxDate:existing.fx === null ? incoming.fxDate : existing.fxDate,
+    goals:merge(existing.goals,incoming.goals,'id'),profiles:merge(existing.profiles,incoming.profiles,'key')
+  };
+}
+const currencyUnits = (kind,currency) => kind === 'fund' && currency === 'JPY' ? 10000 : 1;
+const bothMoney = (amount,currency) => currency === 'JPY' ? yen(amount) : '$'+amount.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const maybeMoney = (amount,currency) => amount === null ? '―' : bothMoney(amount,currency);
+const convert = (amount,from,to,rate) => amount === null ? null : from === to ? amount : amount === 0 ? 0 :
+  rate > 0 ? (from === 'USD' ? amount*rate : amount/rate) : null;
+const paired = (jpy,usd) => maybeMoney(jpy,'JPY')+' / '+maybeMoney(usd,'USD');
+const joinKnown = (a,b) => a === null || b === null ? null : a+b;
+const assetDigits = {day:10,month:7,year:4};
+let assetPeriod = 'month';
+
+function renderAssetTrend(all) {
+  const points = new Map();
+  for (const row of all) {
+    const key = row.date.slice(0,assetDigits[assetPeriod]);
+    if (!points.has(key)) points.set(key,sum(row.values));
+  }
+  const values = [...points].slice(0,12).reverse();
+  renderBars('assetTrend', values.map(([label,value]) => ({label,value})), 'JPY','記録がまだありません');
+}
+function renderBars(id,points,currency,emptyMessage) {
+  if (!points.length) { $(id).textContent = emptyMessage; return; }
+  const max = Math.max(1,...points.map(p => p.value));
+  $(id).innerHTML = points.map(p => `<div class="chart-row"><span>${esc(p.label)}</span><div class="bar"><div class="${p.forecast ? 'future-bar' : ''}" style="width:${Math.max(0,p.value/max*100)}%"></div></div><strong>${bothMoney(p.value,currency)}</strong></div>`).join('');
+}
+function cashPair(row,currency,sell) {
+  const quoted = row.price !== null && row.quantity > 0 ? row.price * row.quantity/currencyUnits(row.kind,currency) : null;
+  const sign = sell ? -1 : 1;
+  const expense = (row.fee ?? 0)+(row.tax ?? 0)+(row.otherFee ?? 0);
+  const face = quoted === null ? null : quoted + sign*expense;
+  const nativeRaw = currency === 'JPY' ? row.amountJpy : row.amountUsd;
+  const native = nativeRaw !== null && nativeRaw !== 0 ? Math.abs(nativeRaw) :
+    face !== null && face >= 0 && ['jp','us'].includes(row.kind) ? face :
+    nativeRaw === 0 && row.currency === currency ? 0 : null;
+  const jpy = currency === 'JPY' ? native : row.amountJpy !== null && row.amountJpy !== 0 ?
+    Math.abs(row.amountJpy) : convert(native,'USD','JPY',row.rate);
+  const usd = currency === 'USD' ? native : row.amountUsd !== null && row.amountUsd !== 0 ?
+    Math.abs(row.amountUsd) : convert(native,'JPY','USD',row.rate);
+  return {JPY:jpy,USD:usd};
+}
+function portfolio() {
+  const positions = new Map();
+  const current = today();
+  const rows = state.entries.filter(row => investmentKinds.includes(row.kind) && row.date <= current)
+    .sort((a,b) => a.date.localeCompare(b.date) || a.settled.localeCompare(b.settled) ||
+      Number(b.operation === '開始残高')-Number(a.operation === '開始残高'));
+  for (const row of rows) {
+    const key = groupKey(row), currency = positionCurrency(row);
+    if (!positions.has(key)) positions.set(key,{row,key,instrument:instrumentKey(row),currency,
+      account:accountType(row.account),qty:0,transfer:0,quantityIssue:false,basis:{JPY:0,USD:0},realized:{JPY:0,USD:0},saleTax:{JPY:0,USD:0},sold:false,estimated:false});
+    const p = positions.get(key);
+    const op = row.operation;
+    const qty = row.quantity;
+    if (row.method.includes('信用') || (row.note && /^信用/.test(row.note))) { p.quantityIssue = true; continue; }
+    if (!(qty > 0)) { p.quantityIssue = true; continue; }
+    if (op.startsWith('コース変更')) {
+      if (op.includes('入庫')) p.transfer += qty;
+      else if (op.includes('出庫')) p.transfer -= qty;
+      else p.quantityIssue = true;
+      continue;
+    }
+    if (op.includes('分割') || row.method.includes('分割') || op === '入庫' || op === '出庫') {
+      if ((op.includes('分割') || row.method.includes('分割')) && p.qty > 0) { p.qty += qty; continue; }
+      p.qty += op === '出庫' ? -qty : qty;
+      p.basis = {JPY:null,USD:null};
+      if (op === '出庫' || p.qty < 0) p.realized = {JPY:null,USD:null};
+      p.quantityIssue ||= p.qty < -1e-8;
+      continue;
+    }
+    const buy = holdingOperations.buy.includes(op);
+    const sell = holdingOperations.sell.includes(op);
+    if (!buy && !sell) { p.quantityIssue = true; continue; }
+    const amounts = cashPair(row,currency,sell);
+    if (currency === 'USD' && (row.amountJpy === null || row.amountJpy === 0 || row.amountUsd === null || row.amountUsd === 0)) p.estimated = true;
+    if (buy) {
+      p.qty += qty;
+      for (const unit of ['JPY','USD']) p.basis[unit] = joinKnown(p.basis[unit],amounts[unit]);
+      continue;
+    }
+    p.sold = true;
+    if (row.gainTaxJpy !== null) {
+      p.saleTax.JPY += row.gainTaxJpy;
+      p.saleTax.USD = joinKnown(p.saleTax.USD,convert(row.gainTaxJpy,'JPY','USD',row.rate));
+    }
+    if (p.qty <= 0 || qty-p.qty > 1e-8) {
+      p.quantityIssue = true;
+      p.qty -= qty;
+      p.basis = {JPY:null,USD:null};
+      p.realized = {JPY:null,USD:null};
+      continue;
+    }
+    const fraction = Math.min(1,qty/p.qty);
+    for (const unit of ['JPY','USD']) {
+      const cost = p.basis[unit] === null ? null : p.basis[unit]*fraction;
+      p.realized[unit] = joinKnown(p.realized[unit],cost === null || amounts[unit] === null ? null : amounts[unit]-cost);
+      p.basis[unit] = fraction === 1 ? 0 : cost === null ? null : p.basis[unit]-cost;
+    }
+    p.qty -= qty;
+    if (Math.abs(p.qty) < 1e-8) {
+      p.qty = 0;
+      p.basis = {JPY:0,USD:0};
+    }
+  }
+  for (const p of positions.values()) p.quantityIssue ||= Math.abs(p.transfer)>1e-8;
+  return [...positions.values()].sort((a,b) => headline(a.row).localeCompare(headline(b.row),'ja'));
+}
+function renderPositions() {
+  const positions = portfolio(), actual = receivedDividends(), fx = state.analytics.fx;
+  $('positions').innerHTML = positions.map(p => {
+    const profile = state.analytics.profiles.find(x => x.key === p.instrument);
+    const priceCur = p.currency;
+    const valid = !p.quantityIssue;
+    const nativeMarket = valid && p.qty >= 0 && (p.qty === 0 || profile?.price != null) ? p.qty*(profile?.price ?? 0)/currencyUnits(p.row.kind,priceCur) : null;
+    const net = {};
+    for (const cur of ['JPY','USD']) {
+      const records = actual.filter(row => matchingPosition(row,positions)?.key === p.key);
+      const income = totals(records.map(row => actualAmount(row,'net',cur)),records.length > 0);
+      const valuation = convert(nativeMarket,priceCur,cur,fx);
+      const basis = valid ? p.basis[cur] : null;
+      const realized = valid ? p.realized[cur] : null;
+      const profit = valuation === null || basis === null ? null : valuation-basis;
+      const tax = p.saleTax[cur];
+      const total = realized === null || tax === null || income.missing ? null : joinKnown(joinKnown(profit,realized-tax),income.value);
+      net[cur] = {valuation,basis,realized,profit,tax,income:income.missing ? null : income.value,total,rate:basis > 0 && profit !== null ? profit/basis*100 : null};
+    }
+    const metrics = [['取得金額','basis'],['評価額','valuation'],['評価損益','profit'],
+      ['確定損益（売却・税引前）','realized'],['記録した譲渡益税','tax'],['受取配当（税引後）','income'],['総合損益','total']];
+    const rates = ['JPY','USD'].map(cur => net[cur].rate === null ? '―' : net[cur].rate.toFixed(2)+'%');
+    return `<div class="history entry-title"><div class="row"><div><strong>${esc(instrumentName(p.row))}</strong><div class="muted">${KINDS[p.row.kind]} · ${esc(p.row.account) || accountNames[p.account]} · ${valid ? (p.qty > 0 ? "保有 "+fmt(p.qty) : "取引履歴のみ") : "要確認"}</div></div><button class="secondary" data-profile-open="${esc(p.instrument)}">時価・配当</button></div>
+    <details><summary>銘柄詳細・損益</summary>
+    ${['jp','us'].includes(p.row.kind) ? `<div class="actions"><button data-position-sim="${esc(p.instrument)}">買い増し試算</button><button class="secondary" data-position-candidate="${esc(p.instrument)}">候補に登録</button></div>` : ''}
+    <dl class="metrics">${metrics.map(([label,id]) => `<dt>${label}</dt><dd>${paired(net.JPY[id],net.USD[id])}</dd>`).join('')}<dt>評価損益率（円 / ドル）</dt><dd>${rates.join(' / ')}</dd><dt>平均取得単価${currencyUnits(p.row.kind,priceCur) === 10000 ? '（1万口）' : ''}</dt><dd>${maybeMoney(valid && p.qty>0 && p.basis[priceCur] !== null ? p.basis[priceCur]/p.qty*currencyUnits(p.row.kind,priceCur) : null,priceCur)}</dd></dl>
+    <div class="muted">${p.estimated ? '一部の受渡額は約定情報・取引時為替による参考値。 ' : ''}${profile?.price != null ? '時価（手入力） '+esc(profile.priceSource || '出典未入力')+' · '+esc(profile.priceDate || '日付未設定') : '時価未入力'}${!valid ? ' · 取引履歴・数量を要確認' : ''}</div></details></div>`;
+  }).join('') || '<p class="muted">楽天証券CSVを取り込むか、取引を手入力してください。</p>';
+  const unallocated = actual.filter(row => !matchingPosition(row,positions));
+  if (unallocated.length) $('positions').insertAdjacentHTML('beforeend',`<p class="notice">銘柄や口座を照合できない配当 ${unallocated.length}件は、配当実績だけに集計します。</p>`);
+}
+
+function instrumentName(row) {
+  const symbol = row.symbol && normalizedSymbol(row.kind,row.symbol);
+  return symbol && symbol !== normalizedSymbol(row.kind,row.name) ? symbol+' '+row.name : symbol || row.name;
+}
+function matchSymbol(row,p) {
+  if (row.symbol && p.row.symbol) return normalizedSymbol(p.row.kind,row.symbol) === normalizedSymbol(p.row.kind,p.row.symbol);
+  return normalize(row.name).toUpperCase() === normalize(p.row.name).toUpperCase();
+}
+function matchingPosition(row,positions) {
+  let matches = positions.filter(p => matchSymbol(row,p));
+  if (row.account) {
+    const exact = matches.filter(p => normalize(row.account) === normalize(p.row.account));
+    const category = accountType(row.account);
+    matches = exact.length ? exact : category === 'unknown' ? [] : matches.filter(p => p.account === category);
+  }
+  return matches.length === 1 ? matches[0] : null;
+}
+const receivedDividends = () => state.entries.filter(row => row.kind === 'dividend' && row.date <= today());
+function actualAmount(row,basis,cur) {
+  return convert(row[basis],row.currency,cur,row.rate > 0 ? row.rate : state.analytics.fx);
+}
+function totals(values, hasData = true) {
+  const missing = values.filter(x => x === null).length;
+  const subtotal = values.reduce((sum,x) => sum+(x ?? 0),0);
+  return {value:hasData && values.length === missing ? null : subtotal,missing};
+}
+function lastYearDay(day) {
+  const date = new Date(day+'T00:00:00Z');
+  const month = date.getUTCMonth();
+  date.setUTCFullYear(date.getUTCFullYear()-1);
+  if (month !== date.getUTCMonth()) date.setUTCDate(0);
+  return date.toISOString().slice(0,10);
+}
+function annualAmount(profile,day) {
+  if (!profile) return null;
+  if (profile.method === 'manual') return profile.annual;
+  const included = profile.payments.filter(p => p.date > lastYearDay(day) && p.date <= day);
+  return included.length ? included.reduce((sum,p) => sum+p.amount,0) : null;
+}
+function forecastNet(gross,profile,account,kind) {
+  const local = profile.local ?? (kind === 'us' ? 10 : kind === 'jp' ? 0 : null);
+  const domestic = account === 'nisa' ? profile.nisaDomestic ?? 0 : account === 'taxable' ? profile.domestic ?? 20.315 : null;
+  if (gross === null || (gross > 0 && (local === null || domestic === null))) return null;
+  return gross*(1-(local ?? 0)/100)*(1-(domestic ?? 0)/100);
+}
+function estimatePosition(p,profile,basis,cur,day,qty = p.qty,account = p.account) {
+  const rate = annualAmount(profile,day);
+  if (rate === null || (rate > 0 && !profile.months.length)) return null;
+  const gross = qty*rate/currencyUnits(p.row.kind,profile.currency);
+  const amount = basis === 'gross' ? gross : forecastNet(gross,profile,account,p.row.kind);
+  return convert(amount,profile.currency,cur,state.analytics.fx);
+}
+function forecastParts(positions,basis,cur,day) {
+  return positions.filter(p => p.qty > 0 || p.quantityIssue).map(p => {
+    const profile = state.analytics.profiles.find(x => x.key === p.instrument);
+    const value = p.quantityIssue ? null : estimatePosition(p,profile,basis,cur,day);
+    return {...p,profile,value};
+  });
+}
+function futureMonth(part,month,year,currentYear,monthNow,actual,positions) {
+  if (year === currentYear && month < monthNow) return 0;
+  if (year === currentYear && actual.some(row => Number(row.date.slice(5,7)) === month &&
+    matchingPosition(row,positions)?.key === part.key)) return 0;
+  return part.value !== null && part.profile?.months.includes(month) ? part.value/part.profile.months.length : 0;
+}
+const forecastControls = () => ({day:today(),basis:$('forecastBasis').value,cur:$('forecastCurrency').value});
+function forecastLabel(stats,cur) {
+  return maybeMoney(stats.value,cur)+(stats.missing ? '（未集計 '+stats.missing+'件）' : '');
+}
+function forecastSummary() {
+  const {day,basis,cur} = forecastControls();
+  const year = Number(day.slice(0,4)), monthNow = Number(day.slice(5,7));
+  const positions = portfolio(), received = receivedDividends();
+  const actual = received.filter(row => Number(row.date.slice(0,4)) === year);
+  const parts = forecastParts(positions,basis,cur,day);
+  const incoming = totals(parts.map(p => p.value),true);
+  const calendar = Array.from({length:12},(_,i) => {
+    const month = i+1;
+    const rows = actual.filter(row => Number(row.date.slice(5,7)) === month);
+    return {month,actual:totals(rows.map(row => actualAmount(row,basis,cur)),rows.length>0),
+      remaining:parts.reduce((sum,p) => sum+futureMonth(p,month,year,year,monthNow,actual,positions),0),
+      next:parts.reduce((sum,p) => sum+futureMonth(p,month,year+1,year,monthNow,actual,positions),0)};
+  });
+  const remaining = calendar.reduce((sum,m) => sum+m.remaining,0);
+  const actualTotal = totals(actual.map(row => actualAmount(row,basis,cur)),actual.length > 0);
+  const values = [
+    [year+'年 受取実績',forecastLabel(actualTotal,cur)],
+    [year+'年 残り予想',forecastLabel({...incoming,value:incoming.value === null ? null : remaining},cur)],
+    [(year+1)+'年 年間予想',forecastLabel(incoming,cur)],
+    [(year+1)+'年 月平均予想',maybeMoney(incoming.value === null ? null : incoming.value/12,cur)]
+  ];
+  $('forecastCards').innerHTML = values.map(([label,value]) => `<div class="tile"><div class="muted">${label}</div><strong>${value}</strong></div>`).join('');
+  $('forecastWarnings').textContent = [
+    fxDescription(),
+    incoming.missing ? '設定または保有数を確認できた銘柄・口座の小計です。' : '',
+    parts.length === 0 ? '取引を取り込むと保有銘柄が表示されます。' : ''
+  ].filter(Boolean).join(' ');
+  $('forecastCalendar').innerHTML = `<table><thead><tr><th>月</th><th>${year}年 実績</th><th>${year}年 残り予想</th><th>${year+1}年 予想</th></tr></thead><tbody>${
+    calendar.map(m => `<tr><th scope="row">${m.month}月</th><td>${forecastLabel(m.actual,cur)}</td><td>${m.month < monthNow || incoming.value === null ? '―' : bothMoney(m.remaining,cur)}</td><td>${maybeMoney(incoming.value === null ? null : m.next,cur)}</td></tr>`).join('')
+  }</tbody></table>`;
+  const histYears = [...new Set(received.map(p => Number(p.date.slice(0,4))))].filter(y => y < year).sort((a,b) => a-b).slice(-5);
+  const points = [...histYears,year].flatMap(y => {
+    const entries = received.filter(row => Number(row.date.slice(0,4)) === y);
+    const stats = totals(entries.map(row => actualAmount(row,basis,cur)),true);
+    return stats.value === null ? [] : [{label:y+' 実績'+(stats.missing?'（小計）':''),value:stats.value}];
+  });
+  if (incoming.value !== null) {
+    points.push({label:year+' 残り予想',value:remaining,forecast:true});
+    points.push({label:(year+1)+' 年間予想',value:incoming.value,forecast:true});
+  }
+  renderBars('divTrend',points,cur,'配当実績または予想を登録すると表示されます。');
+  $('forecastPositions').innerHTML = parts.map(p => {
+    const info = p.profile;
+    const yearAmount = annualAmount(info,day);
+    const details = info ? [
+      '手動更新 · 取得元 '+(info.source || '未入力'), '確認日 '+(info.updated || '未設定'),
+      info.method === 'trailing' ? '過去12ヶ月の1単位あたり実績' : '1単位あたり年額を手入力',
+      yearAmount === null ? '単価未設定' : money(yearAmount,info.currency)+(currencyUnits(p.row.kind,info.currency) === 10000 ? ' / 1万口' : ''),
+      info.months.length ? info.months.length+'回 · '+info.months.join('・')+'月' : '予定月未設定',
+      info.recordDate ? '次回の権利確定日 '+info.recordDate : '',
+      info.payDate ? '次回の支払予定日 '+info.payDate : ''
+    ].filter(Boolean).join(' · ') : '予想条件未設定';
+    return `<div class="history entry-title"><div class="row"><div><strong>${esc(instrumentName(p.row))}</strong><div class="muted">${esc(p.row.account) || accountNames[p.account]} · ${p.quantityIssue ? '保有数を要確認' : '保有 '+fmt(p.qty)}</div></div><button class="secondary" data-profile-open="${esc(p.instrument)}">設定</button></div><p>${year+1}年予想 <strong>${maybeMoney(p.value,cur)}</strong></p><div class="muted">${esc(details)}</div></div>`;
+  }).join('') || '<p class="muted">保有銘柄が未登録です。</p>';
+  renderGoals();
+  renderGrowth();
+  renderSimulationOptions();
+}
+const readNumber = (values,key) => csvNumber(String(values.get(key) ?? '').trim());
+let selectedInstrument = null;
+function profileForm(key) {
+  const holding = portfolio().find(p => p.instrument === key);
+  if (!holding) return;
+  selectedInstrument = key;
+  const existing = state.analytics.profiles.find(p => p.key === key);
+  const fields = {...{
+    method:'manual',currency:holding.currency,months:[],annual:null,local:null,domestic:null,nisaDomestic:null,
+    price:null,priceDate:'',source:'',updated:'',payments:[]
+  },...existing};
+  const defaultLocal = holding.row.kind === 'us' ? 10 : holding.row.kind === 'jp' ? 0 : null;
+  const form = $('profileForm');
+  for (const key of ['method','currency','annual','local','domestic','nisaDomestic','price','priceSource','priceDate','source','updated','recordDate','payDate'])
+    form.elements.namedItem(key).value = fields[key] ?? '';
+  form.elements.local.placeholder = defaultLocal === null ? '税率を入力' : String(defaultLocal);
+  form.elements.months.value = fields.months.join(',');
+  form.elements.payments.value = fields.payments.map(p => p.date+','+p.amount).join('\n');
+  form.elements.price.oninput = () => { form.elements.priceDate.value = today(); };
+  for (const field of ['method','currency','annual','months','payments','source','recordDate','payDate']) {
+    form.elements.namedItem(field).oninput = () => { form.elements.updated.value = today(); };
+  }
+  $('profileName').textContent = instrumentName(holding.row);
+  $('profilePriceUnits').textContent = '時価単価（'+holding.currency+(currencyUnits(holding.row.kind,holding.currency) === 10000 ? ' / 1万口' : '')+'）';
+  $('profileBox').classList.remove('hide');
+  updateForecastAd();
+  $('profileBox').scrollIntoView({block:'start'});
+  status('profileStatus','');
+}
+function saveAnalytics(next) {
+  persist({...state,analytics:analyticsData(next)});
+  renderPositions();
+  forecastSummary();
+}
+$('profileForm').onsubmit = event => {
+  event.preventDefault();
+  if (!selectedInstrument) return;
+  try {
+    const values = new FormData(event.target);
+    const months = String(values.get('months')).normalize('NFKC').split(/[\s,、]+/).filter(Boolean).map(Number);
+    const payments = String(values.get('payments')).trim().split(/\r?\n/).filter(line => line.trim()).map(line => {
+      const parts = line.normalize('NFKC').split(',').map(x => x.trim());
+      if (parts.length !== 2) throw Error('実績は1行ずつ「日付,金額」で入力してください');
+      return {date:parts[0],amount:csvNumber(parts[1])};
+    });
+    const profile = {key:selectedInstrument,months,payments,method:values.get('method'),currency:values.get('currency'),
+      ...Object.fromEntries(['annual','price','local','domestic','nisaDomestic'].map(key => [key,readNumber(values,key)])),
+      priceSource:String(values.get('priceSource')).trim(),recordDate:values.get('recordDate'),payDate:values.get('payDate'),
+      source:String(values.get('source')).trim(),updated:values.get('updated') || today(),
+      priceDate:values.get('priceDate') || (values.get('price') ? today() : '')};
+    saveAnalytics({...state.analytics,profiles:[...state.analytics.profiles.filter(p => p.key !== profile.key),profile]});
+    event.target.elements.priceDate.value = profile.priceDate;
+    event.target.elements.updated.value = profile.updated;
+    status('profileStatus','設定を保存しました。');
+  } catch (error) { status('profileStatus',error.message,true); }
+};
+function updateForecastAd() {
+  const slot = $('calendarAd');
+  if (slot) slot.classList.toggle('hide',!$('profileBox').classList.contains('hide'));
+}
+$('closeProfile').onclick = () => { selectedInstrument = null; $('profileBox').classList.add('hide'); updateForecastAd(); };
+document.addEventListener('click',event => {
+  const button = event.target.closest('[data-profile-open]');
+  if (!button) return;
+  tab('forecast');
+  profileForm(button.dataset.profileOpen);
+});
+$('forecastBasis').onchange = $('forecastCurrency').onchange = forecastSummary;
+$('fxForm').onsubmit = event => {
+  event.preventDefault();
+  try {
+    const rate = readNumber(new FormData(event.target),'fx');
+    saveAnalytics({...state.analytics,fx:rate,fxDate:rate === null ? '' : today(),fxFeed:false,fxFetched:'',fxAuto:false});
+    $('fxAuto').checked = false;
+    status('fxStatus',rate === null ? '換算レートを解除しました。' : '換算レートを保存しました。');
+  } catch (error) { status('fxStatus',error.message,true); }
+};
+function ynForecast(basis,day) {
+  return totals(forecastParts(portfolio(),basis,'JPY',day).map(p => p.value),true);
+}
+function renderGoals() {
+  const {day,basis} = forecastControls();
+  const annual = ynForecast(basis,day);
+  $('goalList').innerHTML = state.analytics.goals.map(goal => {
+    const percent = annual.value === null ? null : annual.value/goal.amount*100;
+    return `<div class="history"><div class="row"><div><strong>${esc(goal.name)}</strong><div class="muted">年間 ${yen(goal.amount)} · 月平均 ${yen(goal.amount/12)}${goal.age ? ' · '+goal.age+'歳まで' : ''}${goal.month ? ' · '+esc(goal.month)+'まで' : ''}</div></div><div class="actions" style="margin:0"><button class="secondary" data-goal-edit="${esc(goal.id)}">編集</button><button class="danger" data-goal-delete="${esc(goal.id)}">削除</button></div></div><p>${percent === null ? '達成率 ― · 残り ―' : percent.toFixed(1)+'% · 残り 年間 '+yen(Math.max(0,goal.amount-annual.value))+' / 月平均 '+yen(Math.max(0,goal.amount-annual.value)/12)+(annual.missing ? '（算出済み小計）' : '')}</p><div class="bar"><div style="width:${Math.min(100,percent ?? 0)}%"></div></div></div>`;
+  }).join('');
+}
+let editingGoal = null;
+const goalForm = $('divGoalForm');
+$('goalCandidates').innerHTML = goalCandidates.map(amount => `<button type="button" class="secondary" data-goal-choice="${amount}">月${amount/120000}万円</button>`).join('');
+$('goalCandidates').onclick = event => {
+  const amount = Number(event.target.dataset.goalChoice);
+  if (!goalCandidates.includes(amount)) return;
+  editingGoal = null;
+  goalForm.elements.name.value = '月'+amount/120000+'万円';
+  goalForm.elements.mode.value = 'month';
+  goalForm.elements.amount.value = amount/12;
+  goalForm.elements.age.value = '';
+  goalForm.elements.month.value = '';
+  syncGoalInputs();
+};
+$('goalList').onclick = event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  const goal = state.analytics.goals.find(x => x.id === (button.dataset.goalEdit ?? button.dataset.goalDelete));
+  if (!goal) return;
+  if (button.dataset.goalEdit) {
+    editingGoal = goal.id;
+    goalForm.elements.name.value = goal.name;
+    goalForm.elements.mode.value = 'year';
+    goalForm.elements.amount.value = goal.amount;
+    goalForm.elements.age.value = goal.age ?? '';
+    goalForm.elements.month.value = goal.month;
+    syncGoalInputs();
+    goalForm.elements.name.focus();
+    return;
+  }
+  if (!confirm(goal.name+'を削除しますか？')) return;
+  try {
+    saveAnalytics({...state.analytics,goals:state.analytics.goals.filter(x => x.id !== goal.id)});
+    if (editingGoal === goal.id) { editingGoal = null; goalForm.reset(); }
+    status('goalStatus','目標を削除しました。');
+  } catch (error) { status('goalStatus',error.message,true); }
+};
+goalForm.onreset = () => { editingGoal = null; queueMicrotask(syncGoalInputs); };
+goalForm.onsubmit = event => {
+  event.preventDefault();
+  try {
+    const values = new FormData(goalForm);
+    const input = readNumber(values,'amount');
+    const amount = input === null ? null : Math.round(input*(values.get('mode') === 'month' ? 12 : 1));
+    const goal = goalData({id:editingGoal ?? uid(),name:String(values.get('name')).trim(),amount,
+      age:readNumber(values,'age'),month:String(values.get('month') ?? '')});
+    const goals = editingGoal ? state.analytics.goals.map(g => g.id === editingGoal ? goal : g) : [...state.analytics.goals,goal];
+    saveAnalytics({...state.analytics,goals});
+    goalForm.reset();
+    status('goalStatus','目標を保存しました。');
+  } catch (error) { status('goalStatus',error.message,true); }
+};
+function positiveOrBlank(value, limit) {
+  const amount = nonnegative(value,limit);
+  if (amount === 0) throw Error('0より大きい値を入力してください。');
+  return amount;
+}
+function candidateData(raw) {
+  const {id,kind} = raw;
+  const symbol = text(raw.symbol,30).trim();
+  const name = text(raw.name,120).trim();
+  const priority = raw.priority;
+  const qty = positiveOrBlank(raw.qty);
+  if (!id || !symbol || !name || !['jp','us'].includes(kind) ||
+      ![1,2,3].includes(priority) || (qty !== null && !Number.isSafeInteger(qty))) {
+    throw Error('候補の銘柄、優先順位、株数を確認してください。');
+  }
+  return {id:text(id),kind,symbol,name,priority,qty,
+    price:positiveOrBlank(raw.price),target:positiveOrBlank(raw.target),
+    annual:nonnegative(raw.annual),yield:positiveOrBlank(raw.yield),
+    priceDate:raw.priceDate ? dateValue(raw.priceDate) : '',source:text(raw.source ?? '',300),
+    note:text(raw.note ?? '',1500)};
+}
+function goalData(raw) {
+  const age = positiveOrBlank(raw.age,150);
+  if (age !== null && !Number.isInteger(age)) throw Error('達成年齢を確認してください。');
+  return {...raw,age,month:raw.month ? dateValue(raw.month+'-01').slice(0,7) : ''};
+}
+function impactData(raw) {
+  const shares = positiveOrBlank(raw.shares);
+  const before = nonnegative(raw.before);
+  const after = raw.kind === 'buy' ? null : nonnegative(raw.after);
+  const symbol = text(raw.symbol,120).trim();
+  if (!raw.id || !symbol || !Object.hasOwn(impactLabels,raw.kind) ||
+      !Object.hasOwn(accountNames,raw.account) || !['JPY','USD'].includes(raw.currency) ||
+      shares === null || before === null || (raw.kind === 'raise' && !(after !== null && after > before)) ||
+      (raw.kind === 'cut' && !(after !== null && after < before))) {
+    throw Error('株数と変更前後の配当額を確認してください。');
+  }
+  return {id:text(raw.id),symbol,kind:raw.kind,account:raw.account,currency:raw.currency,
+    date:dateValue(raw.date),shares,before,after,retention:nonnegative(raw.retention,100),
+    fx:positiveOrBlank(raw.fx)};
+}
+const marketCurrency = kind => kind === 'us' ? 'USD' : 'JPY';
+const percent = value => value === null ? '―' : fmt(Number(value.toFixed(2)))+'%';
+const metricList = metrics => '<dl class="metrics">'+metrics.map(([label,value]) =>
+  `<dt>${label}</dt><dd>${value}</dd>`).join('')+'</dl>';
+const positiveRatio = (a,b) => a !== null && b > 0 ? a/b*100 : null;
+const roundShares = (budget,price,fee) => {
+  if (budget === null || !(price > 0)) return null;
+  const available = (budget-fee)/price;
+  return Math.max(0,Math.floor(available+Math.min(1e-7,Math.abs(available)*Number.EPSILON*4)));
+};
+const signedMoney = (value,cur) => value === null ? '―' :
+  (value > 0 ? '+' : value < 0 ? '−' : '')+maybeMoney(Math.abs(value),cur);
+function unitPrice(amount,cur) {
+  if (amount === null) return '―';
+  return (cur === 'USD' ? '$' : '¥')+amount.toLocaleString('ja-JP',{
+    minimumFractionDigits:cur === 'USD' ? 2 : 0,maximumFractionDigits:4
+  });
+}
+const signedUnitPrice = (value,cur) => value === null ? '―' :
+  (value > 0 ? '+' : value < 0 ? '−' : '')+unitPrice(Math.abs(value),cur);
+function targetFromYield(annual,rate) {
+  return annual > 0 && rate > 0 ? annual*100/rate : null;
+}
+function candidateQuote(candidate) {
+  const key = instrumentKey(candidate);
+  const profile = state.analytics.profiles.find(item => item.key === key);
+  // A saved candidate quote and holding quote can coexist. Use the more recent one.
+  const useProfile = profile?.price > 0 && (candidate.price === null || profile.priceDate > candidate.priceDate);
+  const cur = marketCurrency(candidate.kind);
+  return {price:useProfile ? profile.price : candidate.price,
+    date:useProfile ? profile.priceDate : candidate.priceDate,
+    source:useProfile ? profile.priceSource : candidate.source,
+    annual:candidate.annual ?? (profile?.currency === cur ? annualAmount(profile,today()) : null)};
+}
+function renderCandidates() {
+  const rows = [...state.analytics.candidates].sort((a,b) => a.priority-b.priority || a.name.localeCompare(b.name,'ja'));
+  $('candidateList').innerHTML = rows.map(candidate => {
+    const quote = candidateQuote(candidate);
+    const byYield = targetFromYield(quote.annual,candidate.yield);
+    const threshold = candidate.target ?? byYield;
+    const cur = marketCurrency(candidate.kind);
+    const reached = threshold !== null && quote.price !== null && quote.price <= threshold;
+    const spent = threshold === null || candidate.qty === null ? null : threshold*candidate.qty;
+    const diff = threshold === null || quote.price === null ? null : quote.price-threshold;
+    return `<article class="history"><div class="row"><div><strong>${esc(candidate.symbol+' '+candidate.name)}</strong><div class="muted">${KINDS[candidate.kind]} · 優先度 ${['','高','中','低'][candidate.priority]}</div></div>${reached ? '<strong class="reach">目標に到達</strong>' : ''}</div>
+      ${metricList([['現在株価',unitPrice(quote.price,cur)],['目標購入株価',unitPrice(candidate.target,cur)],
+        ['目標利回り',percent(candidate.yield)],['目標利回りになる株価',unitPrice(byYield,cur)],
+        ['現在株価 − 適用目標',signedUnitPrice(diff,cur)],['購入予定株数',candidate.qty === null ? '―' : fmt(candidate.qty)+'株'],
+        ['予定金額（適用目標・手数料別）',maybeMoney(spent,cur)]])}
+      <p class="muted">手動更新 · ${esc(quote.source || '出典未入力')} · ${esc(quote.date || '確認日未入力')}${candidate.target !== null && byYield !== null ? ' · 到達判定には目標購入株価を使用' : ''}</p>
+      ${candidate.note ? '<p class="entry-title">'+esc(candidate.note)+'</p>' : ''}
+      <div class="actions"><button data-candidate-sim="${esc(candidate.id)}">試算</button><button class="secondary" data-candidate-edit="${esc(candidate.id)}">編集</button><button class="danger" data-candidate-delete="${esc(candidate.id)}">削除</button></div></article>`;
+  }).join('') || '<p class="muted">登録した候補はここに表示されます。</p>';
+}
+let editingCandidate = null;
+function showCandidate(item = {}, key = '') {
+  const form = $('candidateForm');
+  form.reset();
+  editingCandidate = item.id ?? null;
+  const holding = key ? portfolio().find(p => p.instrument === key) : null;
+  const profile = state.analytics.profiles.find(p => p.key === key);
+  const values = holding ? {kind:holding.row.kind,symbol:holding.row.symbol,name:holding.row.name,
+    price:profile?.price,priceDate:profile?.priceDate,source:profile?.priceSource,
+    annual:profile?.currency === holding.currency ? annualAmount(profile,today()) : null,...item} : item;
+  for (const [name,value] of Object.entries(values)) {
+    const field = form.elements.namedItem(name);
+    if (field) field.value = value ?? '';
+  }
+  status('candidateStatus','');
+  $('candidateEditor').classList.remove('hide');
+  $('candidateEditor').scrollIntoView({block:'start'});
+  renderCandidateEstimate();
+}
+function renderCandidateEstimate() {
+  const form = $('candidateForm');
+  const target = targetFromYield(form.elements.annual.valueAsNumber,form.elements.yield.valueAsNumber);
+  $('candidateEstimate').textContent = target === null ? '' :
+    '目標利回りになる株価の目安 '+unitPrice(target,marketCurrency(form.elements.kind.value));
+}
+function saveV4(next) {
+  saveAnalytics({...state.analytics,...next});
+  renderCandidates();
+}
+$('candidateForm').oninput = event => {
+  if (event.target.name === 'price') $('candidateDate').value = event.target.value ? today() : '';
+  renderCandidateEstimate();
+};
+$('candidateForm').onsubmit = event => {
+  event.preventDefault();
+  try {
+    const data = new FormData(event.target);
+    const item = candidateData({id:editingCandidate ?? uid(),
+      ...Object.fromEntries(['kind','symbol','name','priceDate','source','note'].map(k => [k,String(data.get(k) ?? '').trim()])),
+      ...Object.fromEntries(['price','target','annual','yield','qty','priority'].map(k => [k,readNumber(data,k)]))});
+    if (state.analytics.candidates.some(c => c.id !== item.id && instrumentKey(c) === instrumentKey(item))) {
+      throw Error('登録済みの銘柄です。一覧から編集してください。');
+    }
+    saveV4({candidates:[...state.analytics.candidates.filter(c => c.id !== item.id),item]});
+    editingCandidate = item.id;
+    status('candidateStatus','候補を保存しました。');
+  } catch (error) { status('candidateStatus',error.message,true); }
+};
+$('newCandidate').onclick = () => showCandidate();
+$('closeCandidate').onclick = () => $('candidateEditor').classList.add('hide');
+$('candidateList').onclick = event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  const {candidateSim,candidateEdit,candidateDelete} = button.dataset;
+  const item = state.analytics.candidates.find(c => c.id === (candidateSim ?? candidateEdit ?? candidateDelete));
+  if (!item) return;
+  if (candidateSim) showSimulation(instrumentKey(item),item);
+  if (candidateEdit) showCandidate(item);
+  if (candidateDelete && confirm(item.name+'を候補から削除しますか？')) {
+    try {
+      saveV4({candidates:state.analytics.candidates.filter(c => c.id !== item.id)});
+      if (editingCandidate === item.id) $('closeCandidate').click();
+    } catch (error) { alert(error.message); }
+  }
+};
+
+function simulatePurchase(options) {
+  const {kind,positions,profile,price,current,qty,annual,fee,fx,account,basis,funding,assetValue} = options;
+  const cur = marketCurrency(kind);
+  const quantityKnown = !positions.some(p => p.quantityIssue);
+  const oldQty = quantityKnown ? positions.reduce((sum,p) => sum+p.qty,0) : null;
+  const oldCost = quantityKnown ? positions.reduce((sum,p) => joinKnown(sum,p.basis[cur]),0) : null;
+  const cost = price > 0 && qty > 0 ? qty*price+fee : null;
+  const totalQty = qty > 0 ? joinKnown(oldQty,qty) : null;
+  const totalCost = joinKnown(oldCost,cost);
+  const oldAverage = oldQty > 0 && oldCost !== null ? oldCost/oldQty : null;
+  const average = totalQty > 0 && totalCost !== null ? totalCost/totalQty : null;
+  const fxNeeded = cur === 'USD' && !(fx > 0);
+  const dividend = (quantity,holdingAccount) => {
+    if (quantity === 0) return 0;
+    if (annual === null || quantity === null) return null;
+    const gross = quantity*annual;
+    return basis === 'gross' ? gross : forecastNet(gross,profile ?? {},holdingAccount,kind);
+  };
+  const before = quantityKnown ? positions.reduce((sum,p) => joinKnown(sum,dividend(p.qty,p.account)),0) : null;
+  const gain = qty > 0 ? dividend(qty,account) : null;
+  const after = joinKnown(before,gain);
+  const estimatedHolding = totalQty === null || !(current > 0) ? null : totalQty*current;
+  const previousHolding = oldQty === null || !(current > 0) ? null : oldQty*current;
+  const spentYen = convert(cost,cur,'JPY',fx);
+  const newHoldingYen = convert(estimatedHolding,cur,'JPY',fx);
+  const previousHoldingYen = convert(previousHolding,cur,'JPY',fx);
+  const assetAfter = assetValue === null || spentYen === null || newHoldingYen === null || previousHoldingYen === null ? null :
+    assetValue + newHoldingYen-previousHoldingYen-(funding === 'cash' ? spentYen : 0);
+  return {cur,oldQty,totalQty,cost,oldAverage,average,
+    averageChange:oldAverage === null || average === null ? null : average-oldAverage,
+    before,after,gain,monthly:gain === null ? null : gain/12,fxNeeded,
+    marketYield:positiveRatio(annual,current),costYield:positiveRatio(annual,average),
+    share:assetAfter !== null && assetAfter >= newHoldingYen ? positiveRatio(newHoldingYen,assetAfter) : null};
+}
+function renderSimulationOptions() {
+  const select = $('simSymbol'), selected = select.value;
+  const holdings = portfolio().filter(p => ['jp','us'].includes(p.row.kind) && (p.qty > 0 || p.quantityIssue));
+  const available = [...new Map(holdings.map(p => [p.instrument,p])).values()];
+  select.innerHTML = '<option value="">未保有銘柄</option>'+available.map(p =>
+    `<option value="${esc(p.instrument)}">${esc(instrumentName(p.row))}</option>`).join('');
+  select.value = available.some(p => p.instrument === selected) ? selected : '';
+  if (!$('simulationPanel').classList.contains('hide')) renderSimulation();
+}
+function applySimulationHolding() {
+  const key = $('simSymbol').value;
+  const holding = portfolio().find(p => p.instrument === key && p.qty > 0);
+  const profile = state.analytics.profiles.find(p => p.key === key);
+  const form = $('simForm');
+  form.elements.mode.value = 'shares';
+  form.elements.qty.value = 1;
+  form.elements.budget.value = '';
+  form.elements.fee.value = '';
+  form.elements.price.value = form.elements.current.value = profile?.price ?? '';
+  form.elements.annual.value = holding && profile?.currency === holding.currency ? annualAmount(profile,today()) ?? '' : '';
+  form.elements.account.value = holding?.account === 'nisa' ? 'nisa' : 'taxable';
+  form.elements.fx.value = state.analytics.fx ?? '';
+  form.elements.code.value = '';
+}
+function showSimulation(key = '',candidate = null) {
+  tab('planning');
+  renderSimulationOptions();
+  const form = $('simForm');
+  $('simSymbol').value = key;
+  if (!$('simSymbol').value) $('simSymbol').value = '';
+  applySimulationHolding();
+  form.elements.basis.value = $('forecastBasis').value;
+  if (candidate) {
+    const quote = candidateQuote(candidate);
+    form.elements.kind.value = candidate.kind;
+    form.elements.code.value = candidate.symbol;
+    form.elements.price.value = form.elements.current.value = quote.price ?? '';
+    form.elements.annual.value = quote.annual ?? '';
+    form.elements.qty.value = candidate.qty ?? 1;
+  }
+  $('simulationPanel').classList.remove('hide');
+  renderSimulation();
+  $('simulationPanel').scrollIntoView({block:'start'});
+}
+function renderSimulation() {
+  const data = new FormData($('simForm'));
+  const selected = data.get('symbol');
+  const enteredCode = String(data.get('code')).trim();
+  const key = selected || (enteredCode ? instrumentKey({kind:data.get('kind'),symbol:enteredCode}) : '');
+  const positions = portfolio().filter(p => p.instrument === key && (p.qty > 0 || p.quantityIssue));
+  const kind = positions[0]?.row.kind ?? data.get('kind');
+  const cur = marketCurrency(kind);
+  const budgetMode = data.get('mode') === 'budget';
+  $('simUnheld').classList.toggle('hide',Boolean(selected));
+  $('simFxBox').classList.toggle('hide',cur === 'JPY' && !(budgetMode && data.get('budgetCur') === 'USD'));
+  $('simBudgetBox').classList.toggle('hide',!budgetMode);
+  $('simQtyBox').classList.toggle('hide',budgetMode);
+  $('simCurrency').textContent = `株価・手数料・1株配当は${cur === 'USD' ? '米ドル' : '円'}で入力します。`;
+  try {
+    const num = name => nonnegative(readNumber(data,name));
+    const price = num('price'), current = num('current'), fee = num('fee') ?? 0, fx = num('fx');
+    const budget = budgetMode ? convert(num('budget'),data.get('budgetCur'),cur,fx) : null;
+    const qty = budgetMode ? roundShares(budget,price,fee) : num('qty');
+    if (qty !== null && !Number.isSafeInteger(qty)) throw Error('株数は整数で入力してください。');
+    const positionProfile = state.analytics.profiles.find(p => p.key === key);
+    const latest = [...state.records].reverse().sort((a,b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt))[0];
+    const result = simulatePurchase({kind,positions,profile:positionProfile,price,current,qty,annual:num('annual'),fee,fx,
+      account:data.get('account'),basis:data.get('basis'),funding:data.get('funding'),assetValue:latest ? sum(latest.values) : null});
+    const share = n => n === null ? '―' : fmt(n)+'株';
+    const total = result.cur === 'USD' ?
+      paired(convert(result.cost,'USD','JPY',fx),result.cost) : maybeMoney(result.cost,'JPY');
+    const chosenBasis = data.get('basis');
+    const otherParts = forecastParts(portfolio().filter(p => p.instrument !== key),chosenBasis,cur,today());
+    const baseForecast = totals([...otherParts.map(p => p.value),result.before],true);
+    const endForecast = totals([...otherParts.map(p => p.value),result.after],true);
+    const yearPaid = receivedDividends().filter(row => row.date.startsWith(today().slice(0,4)));
+    const paid = totals(yearPaid.map(row => convert(row.net,row.currency,cur,row.rate > 0 ? row.rate : fx)),true);
+    const paidShares = roundShares(paid.value,price,fee);
+    const otherYen = forecastParts(portfolio().filter(p => p.instrument !== key),chosenBasis,'JPY',today());
+    const combinedYen = value => totals([...otherYen.map(p => p.value),convert(value,cur,'JPY',fx)],true);
+    const goalRows = state.analytics.goals.map(goal => {
+      const before = combinedYen(result.before), after = combinedYen(result.after);
+      const goalShare = value => percent(positiveRatio(value,goal.amount));
+      return [esc(goal.name)+'の達成率（前 → 後）'+(before.missing || after.missing ? '（小計）' : ''),
+        goalShare(before.value)+' → '+goalShare(after.value)];
+    });
+    $('simResult').innerHTML = metricList([
+      ['購入株数',share(qty)],['購入に必要な資金（手数料込）',total],
+      ['保有株数（前 → 後）',share(result.oldQty)+' → '+share(result.totalQty)],
+      ['平均取得単価（前 → 後）',unitPrice(result.oldAverage,cur)+' → '+unitPrice(result.average,cur)],
+      ['平均取得単価の変化',signedUnitPrice(result.averageChange,cur)],
+      ['銘柄の年間配当見込み（前 → 後）',maybeMoney(result.before,cur)+' → '+maybeMoney(result.after,cur)],
+      ['増える年間配当',maybeMoney(result.gain,cur)],['増える月平均配当',maybeMoney(result.monthly,cur)],
+      ['現在株価に対する利回り（税引前）',percent(result.marketYield)],
+      ['買い増し後の取得金額に対する利回り（税引前）',percent(result.costYield)],
+      ['買い増し後の資産に占める割合',percent(result.share)],
+      ['全保有の年間配当見込み（前 → 後）',forecastLabel(baseForecast,cur)+' → '+forecastLabel(endForecast,cur)],
+      ['今年の受取配当で買える株数',share(paidShares)+(paid.missing ? '（算出済み小計）' : '')],
+      ...goalRows
+    ])+`<p class="muted">資産割合は最新の資産記録${latest ? '（'+latest.date+'）' : ''}と入力した現在株価・資金の扱いから試算します。${qty === 0 ? ' 入力した予算では1株に届きません。' : ''}${result.fxNeeded ? ' 円換算には為替の入力が必要です。' : ''}</p>`;
+  } catch (error) { $('simResult').textContent = error.message; }
+}
+$('simForm').oninput = event => {
+  if (event.target.id !== 'simSymbol') renderSimulation();
+};
+$('simForm').onsubmit = event => event.preventDefault();
+$('simSymbol').onchange = () => { applySimulationHolding(); renderSimulation(); };
+$('newSimulation').onclick = () => showSimulation();
+$('closeSimulation').onclick = () => $('simulationPanel').classList.add('hide');
+document.addEventListener('click',event => {
+  const button = event.target.closest('[data-position-sim],[data-position-candidate]');
+  if (!button) return;
+  if (button.dataset.positionSim) showSimulation(button.dataset.positionSim);
+  if (button.dataset.positionCandidate) {
+    const key = button.dataset.positionCandidate;
+    const existing = state.analytics.candidates.find(item => instrumentKey(item) === key);
+    tab('planning');
+    showCandidate(existing,key);
+  }
+});
+
+const annualGrowthStats = (rows,basis,cur) => totals(rows.map(row => actualAmount(row,basis,cur)),true);
+function growthInputs() {
+  const {day,basis,cur} = forecastControls();
+  const year = Number(day.slice(0,4));
+  const account = $('growthAccount').value;
+  const forAccount = category => !account || account === category;
+  const all = receivedDividends().filter(row => forAccount(accountType(row.account)));
+  const events = state.analytics.impacts.filter(row => forAccount(row.account));
+  const parts = forecastParts(portfolio(),basis,cur,day).filter(p => forAccount(p.account));
+  return {day,basis,cur,year,all,events,parts};
+}
+function impactAmount(event,basis,cur) {
+  const taxableAmount = event.kind === 'buy' ? event.before : event.after-event.before;
+  const rate = basis === 'gross' ? 1 : event.retention === null ? null : event.retention/100;
+  return convert(rate === null ? null : taxableAmount*event.shares*rate,event.currency,cur,event.fx);
+}
+function renderGrowth() {
+  const {day,basis,cur,year,all,events,parts} = growthInputs();
+  const select = $('growthYear');
+  const years = [...new Set([year+1,year,year-1,...all.map(row => +row.date.slice(0,4)),
+    ...events.map(row => +row.date.slice(0,4))])].sort((a,b) => b-a);
+  const selected = years.includes(+select.value) ? +select.value : year;
+  select.innerHTML = years.map(y => `<option value="${y}">${y}年</option>`).join('');
+  select.value = selected;
+  const rows = all.filter(row => +row.date.slice(0,4) === selected);
+  const cutoff = day.slice(5);
+  const actual = annualGrowthStats(rows,basis,cur);
+  const previous = annualGrowthStats(all.filter(row => +row.date.slice(0,4) === selected-1 &&
+    (selected !== year || row.date.slice(5) <= cutoff)),basis,cur);
+  const comparison = selected <= year && actual.missing === 0 && previous.missing === 0 && previous.value > 0 && actual.value !== null ?
+    (actual.value/previous.value-1)*100 : null;
+  const installments = +day.slice(5,7);
+  const divisor = selected === year ? installments : 12;
+  const forecast = totals(parts.map(p => p.value),true);
+  const fullPositions = portfolio();
+  const currentActual = all.filter(row => +row.date.slice(0,4) === year);
+  const remaining = parts.reduce((sum,p) => sum+Array.from({length:12},(_,index) =>
+    futureMonth(p,index+1,year,year,installments,currentActual,fullPositions)).reduce((a,b) => a+b,0),0);
+  const mixed = actual.value === null && actual.missing > 0 ? null : (actual.value ?? 0)+remaining;
+  const annual = selected < year || forecast.value === null ? null : selected === year ? mixed : forecast.value;
+  const forecastStats = {value:annual,missing:selected < year ? 0 : forecast.missing+(selected === year ? actual.missing : 0)};
+  const selectedEvents = events.filter(row => +row.date.slice(0,4) === selected && row.date <= day).sort((a,b) => b.date.localeCompare(a.date));
+  const impactTotal = kind => forecastLabel(totals(selectedEvents.filter(row => row.kind === kind)
+    .map(row => impactAmount(row,basis,cur)),true),cur);
+  $('growthSummary').innerHTML = metricList([
+    ['年間受取実績'+(selected === year ? '（今日まで）' : ''),forecastLabel(actual,cur)],
+    [selected === year ? '年間見込み（実績＋残り予想）' : '年間配当予想',forecastLabel(forecastStats,cur)],
+    ['月平均（受取実績）',forecastLabel({...actual,value:actual.value === null ? null : actual.value/divisor},cur)],
+    ['月平均（見込み）',forecastLabel({...forecastStats,value:annual === null ? null : annual/12},cur)],
+    [selected === year ? '前年同期比（実績）' : '前年比（実績）',comparison === null ? '―' : (comparison > 0 ? '+' : '')+percent(comparison)],
+    ['買い増しの影響（記録分・年換算）',impactTotal('buy')],
+    ['増配の影響（記録分・年換算）',impactTotal('raise')],
+    ['減配の影響（記録分・年換算）',impactTotal('cut')],
+    ['累計受取配当（全期間）',forecastLabel(annualGrowthStats(all,basis,cur),cur)]
+  ]);
+  const groups = new Map();
+  for (const row of [...rows].sort((a,b) => b.date.localeCompare(a.date))) {
+    const key = JSON.stringify([normalize(row.symbol || row.name).toUpperCase(),row.currency]);
+    if (!groups.has(key)) groups.set(key,[]);
+    groups.get(key).push(row);
+  }
+  $('growthSymbols').innerHTML = [...groups.values()].map(items => `<div class="history">
+    <strong>${esc(headline(items[0]))}</strong> · ${forecastLabel(annualGrowthStats(items,basis,cur),cur)}
+    ${items.map(row => `<div class="muted">${row.date} · ${accountNames[accountType(row.account)]} · ${maybeMoney(actualAmount(row,basis,cur),cur)}</div>`).join('')}</div>`).join('') ||
+    '<p class="muted">表示年・口座の受取記録がありません。</p>';
+  $('growthEvents').innerHTML = selectedEvents.map(row => `<div class="history">
+    <div class="row"><div><strong>${esc(row.symbol)}</strong><div class="muted">${row.date} · ${impactLabels[row.kind]} · ${accountNames[row.account]}</div></div>
+    <strong>${signedMoney(impactAmount(row,basis,cur),cur)}</strong></div>
+    <div class="actions"><button class="secondary" data-impact-edit="${esc(row.id)}">編集</button><button class="danger" data-impact-delete="${esc(row.id)}">削除</button></div></div>`).join('');
+  const chartYears = [...new Set(all.map(row => +row.date.slice(0,4)))].sort((a,b) => a-b).slice(-8);
+  const points = chartYears.flatMap(y => {
+    const stat = annualGrowthStats(all.filter(row => +row.date.slice(0,4) === y),basis,cur);
+    return stat.value === null ? [] : [{label:y+' 実績'+(stat.missing ? '（小計）' : ''),value:stat.value/(y === year ? installments : 12)}];
+  });
+  if (forecast.value !== null) points.push({label:(year+1)+' 予想'+(forecast.missing ? '（小計）' : ''),value:forecast.value/12,forecast:true});
+  renderBars('growthChart',points,cur,'配当実績または予想を登録すると表示されます。');
+}
+let editingImpact = null;
+function impactFields() {
+  const buy = $('impactKind').value === 'buy';
+  $('impactAfterBox').classList.toggle('hide',buy);
+  $('impactAfter').required = !buy;
+  $('impactSharesLabel').textContent = buy ? '買い増し株数' : '配当が変わった時点の保有株数';
+}
+$('growthYear').onchange = $('growthAccount').onchange = renderGrowth;
+$('impactKind').onchange = impactFields;
+$('growthForm').onreset = () => {
+  editingImpact = null;
+  queueMicrotask(() => { $('impactDate').value = today(); impactFields(); });
+};
+$('growthForm').onsubmit = event => {
+  event.preventDefault();
+  try {
+    const data = new FormData(event.target);
+    const date = String(data.get('date'));
+    if (date > today()) throw Error('今日までの日付を入力してください。');
+    const row = impactData({id:editingImpact ?? uid(),
+      ...Object.fromEntries(['date','kind','symbol','account','currency'].map(k => [k,String(data.get(k))])),
+      ...Object.fromEntries(['shares','before','after','retention','fx'].map(k => [k,readNumber(data,k)]))});
+    saveV4({impacts:[...state.analytics.impacts.filter(item => item.id !== row.id),row]});
+    $('growthYear').value = date.slice(0,4);
+    $('growthAccount').value = row.account;
+    renderGrowth();
+    event.target.reset();
+    status('impactStatus','影響を保存しました。');
+  } catch (error) { status('impactStatus',error.message,true); }
+};
+$('growthEvents').onclick = event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  const row = state.analytics.impacts.find(item => item.id === (button.dataset.impactEdit ?? button.dataset.impactDelete));
+  if (!row) return;
+  if (button.dataset.impactEdit) {
+    editingImpact = row.id;
+    for (const [key,value] of Object.entries(row)) {
+      const field = $('growthForm').elements.namedItem(key);
+      if (field) field.value = value ?? '';
+    }
+    status('impactStatus','');
+    $('growthDetails').open = true;
+    impactFields();
+    $('growthDetails').scrollIntoView({block:'start'});
+  } else if (confirm('この影響記録を削除しますか？')) {
+    try { saveV4({impacts:state.analytics.impacts.filter(item => item.id !== row.id)}); }
+    catch (error) { alert(error.message); }
+  }
+};
+
+$('homePositions').onclick = () => {
+  tab('trades');
+  $('ledgerTabs').querySelector('[data-ledger="positions"]').click();
+};
+$('homeHistory').onclick = () => tab('history');
+$('goalMode').onchange = syncGoalInputs;
+function syncGoalInputs() {
+  const monthly = $('goalMode').value === 'month';
+  $('goalAmountLabel').textContent = monthly ? '月平均の目標額（円）' : '年間の目標額（円）';
+  $('divGoalAmount').min = monthly ? '0.05' : '1';
+  $('divGoalAmount').step = monthly ? 'any' : '1';
+}
+$('impactDate').value = today();
+renderCandidates();
+
+const fxFeedUrl = 'https://api.frankfurter.dev/v2/rate/USD/JPY';
+function parseReferenceRate(raw,day) {
+  const sourceDate = dateValue(raw.date);
+  const rate = positiveOrBlank(raw.rate);
+  if (raw.base !== 'USD' || raw.quote !== 'JPY' || rate === null || sourceDate > day) {
+    throw Error('配信元のレートを確認できませんでした。');
+  }
+  return {rate,sourceDate};
+}
+let updatingFx = false;
+async function refreshReferenceRate(auto = false) {
+  if (updatingFx) return;
+  updatingFx = true;
+  const previousFx = [state.analytics.fx,state.analytics.fxDate,state.analytics.fxFeed,state.analytics.fxFetched];
+  $('fxRefresh').disabled = true;
+  status('fxStatus','参考レートを取得中…');
+  try {
+    const response = await fetch(fxFeedUrl,{
+      credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',
+      signal:AbortSignal.timeout(10000)
+    });
+    if (!response.ok) throw Error('参考レートを取得できませんでした。');
+    const {rate,sourceDate} = parseReferenceRate(await response.json(),today());
+    const currentFx = [state.analytics.fx,state.analytics.fxDate,state.analytics.fxFeed,state.analytics.fxFetched];
+    if ((auto && !state.analytics.fxAuto) || previousFx.some((value,index) => value !== currentFx[index])) return;
+    if (state.analytics.fxFeed && sourceDate < state.analytics.fxDate) {
+      throw Error('すでに新しい参考レートが保存されています。');
+    }
+    saveAnalytics({...state.analytics,fx:rate,fxDate:sourceDate,fxFeed:true,fxFetched:new Date().toISOString()});
+    $('fxRate').value = state.analytics.fx;
+    status('fxStatus','参考レートを更新しました。');
+  } catch (error) {
+    status('fxStatus','参考レートを更新できませんでした。保存済みの値を使います。',true);
+  } finally {
+    updatingFx = false;
+    $('fxRefresh').disabled = false;
+  }
+}
+function fxDescription() {
+  const {fx,fxDate,fxFeed,fxFetched} = state.analytics;
+  if (fx === null) return '円・ドルを合算するには換算レートを設定してください。';
+  const retrieval = fxFetched ? ' · 取得 '+new Date(fxFetched).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',hour12:false})+' JST' : '';
+  return '1ドル＝'+fmt(fx)+'円 · '+(fxFeed ? 'Frankfurter 日次参考レート（基準日 '+fxDate+'）'+retrieval :
+    '手入力（更新日 '+(fxDate || '未記録')+'）');
+}
+$('fxRefresh').onclick = () => refreshReferenceRate();
+$('fxAuto').onchange = event => {
+  try {
+    saveAnalytics({...state.analytics,fxAuto:event.target.checked});
+    if (event.target.checked) refreshReferenceRate(true);
+    else status('fxStatus','起動時の為替更新をオフにしました。');
+  } catch (error) {
+    event.target.checked = state.analytics.fxAuto;
+    status('fxStatus',error.message,true);
+  }
+};
+$('fxAuto').checked = state.analytics.fxAuto;
+if (state.analytics.fxAuto &&
+    (!state.analytics.fxFetched || new Date(state.analytics.fxFetched).toLocaleDateString('sv-SE',{timeZone:'Asia/Tokyo'}) !== today())) {
+  refreshReferenceRate(true);
+}
+
+$('assetPeriod').onchange = () => { assetPeriod = $('assetPeriod').value; renderAssets(); };
+
+$('fxRate').value = state.analytics.fx ?? '';
+$('openForecast').onclick = () => tab('forecast');
+$('openGrowth').onclick = () => $('growthPanel').scrollIntoView({block:'start'});
+syncGoalInputs();
+$('openDivActual').onclick = () => {
+  tab('trades');
+  $('ledgerTabs').querySelector('[data-ledger="dividends"]').click();
+};
+setForm(null);
+renderAssets();
+renderLedger();
+})();
+
+</script></body></html>
