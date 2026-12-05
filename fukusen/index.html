@@ -25,13 +25,14 @@ details{margin-top:12px}summary{cursor:pointer}
 .ad-slot{padding:11px;margin:0 0 12px;text-align:center;background:#f1f5fa;border:1px dashed #b9c9dc;color:#53687e;border-radius:12px;font-size:13px}
 .reach{padding:5px 8px;border-radius:8px;background:#e8f6ee;color:#116641;flex:none;font-size:13px}
 #simulationPanel,#candidateEditor,#growthDetails,#growthPanel,#divGoalForm{scroll-margin-top:12px}
+#forecastAd{margin-top:72px}#forecastAd[hidden]{display:none}
 #planning article p{white-space:pre-wrap}
 #positions details>summary{color:#0d579b;font-weight:700}
 #fxForm .fx-toggle{display:flex;align-items:flex-start;gap:8px}#fxForm input[type=checkbox]{width:18px;height:18px;margin:0;flex:none}
 #growthChart .chart-row{font-size:14px}
 a{color:#0d579b}
 .brand{display:flex;align-items:center;gap:12px}.brand img{width:46px;height:46px;border-radius:12px;flex:none}.brand h1{font-size:21px;font-weight:800;line-height:1.2;margin:0}.tagline{margin:5px 0 0;font-size:14px;color:#f4efe5}[data-edition=personal] .free-only,[data-edition=free] .personal-only{display:none}
-</style></head><body><header><div class="brand"><img src="./icon-192.png" alt="" width="46" height="46"><div><h1>B面｜Fukusen Free</h1><p class="tagline">小さな積み重ね、末広がりの未来。</p></div></div><div><small>Ver.4 · <span class="personal-only">本人専用・広告なし</span><span class="free-only">無料版</span> · 端末内保存</small></div></header><main><section id="home"><aside id="homeAd" class="ad-slot" aria-label="広告枠">広告枠（配信準備中）</aside><div class="panel"><div class="muted">楽天証券｜総資産評価額</div><div class="total" id="total">¥0</div><div class="muted" id="updated">まだ記録がありません</div><div class="actions"><button id="openForecast" class="secondary">配当予想</button><button id="homePositions" class="secondary">保有銘柄</button></div></div><div class="panel"><h2>資産内訳</h2><div class="grid" id="tiles"></div><div style="margin-top:12px" id="mix"></div></div><div class="panel"><h2>総資産の推移</h2><label for="assetPeriod">期間の単位</label><select id="assetPeriod"><option value="day">日別</option><option value="month" selected>月別</option><option value="year">年別</option></select><p class="muted">各期間の最後の記録を表示します。</p><div id="assetTrend" class="muted"></div></div><div class="panel"><div class="row"><h2>資産履歴</h2><button id="homeHistory" class="secondary">すべて見る</button></div><div class="muted">同じ日の記録を個別に表示します。ホームの総資産には最新の記録を使います。</div><div id="recent"></div></div></section><section id="assets" class="hide"><div class="panel"><h2>資産額を更新</h2><p class="muted">楽天証券の表示額を円で入力。米ドル資産も円換算した金額を入力してください。</p><label for="date">記録日</label><input type="text" id="date" inputmode="numeric" placeholder="例：2026-11-23" maxlength="16"><p class="muted">例：2026-11-23 または 20261123。初期値は今日の日付です。</p><div id="fields"></div><div class="actions"><button id="save">この内容で履歴を保存</button></div><p class="muted">同じ日に複数回保存すると、別々の履歴として残ります。保存後に編集・削除できます。</p><div id="saveMsg" role="status"></div></div></section><section id="history" class="hide"><div class="panel"><h2>保存履歴</h2><div id="historyList"></div></div></section><section id="trades" class="hide">
+</style></head><body><header><div class="brand"><img src="./icon-192.png" alt="" width="46" height="46"><div><h1>B面｜Fukusen Free</h1><p class="tagline">小さな積み重ね、末広がりの未来。</p></div></div><div><small>Ver.4 · <span class="personal-only">本人専用・広告なし</span><span class="free-only">無料版</span> · 端末内保存</small></div></header><main><section id="home"><div class="panel"><div class="muted">総資産評価額</div><div class="total" id="total">¥0</div><div class="muted" id="updated">まだ記録がありません</div><div class="actions"><button id="openForecast" class="secondary">配当予想</button><button id="homePositions" class="secondary">保有銘柄</button></div></div><div class="panel"><h2>資産内訳</h2><div class="grid" id="tiles"></div><div style="margin-top:12px" id="mix"></div></div><div class="panel"><h2>総資産の推移</h2><label for="assetPeriod">期間の単位</label><select id="assetPeriod"><option value="day">日別</option><option value="month" selected>月別</option><option value="year">年別</option></select><p class="muted">各期間の最後の記録を表示します。</p><div id="assetTrend" class="muted"></div></div><div class="panel"><div class="row"><h2>資産履歴</h2><button id="homeHistory" class="secondary">すべて見る</button></div><div class="muted">同じ日の記録を個別に表示します。ホームの総資産には最新の記録を使います。</div><div id="recent"></div></div></section><section id="assets" class="hide"><div class="panel"><h2>資産額を更新</h2><p class="muted">各資産の評価額を円で入力してください。米ドルなどの外貨建て資産も円換算額を入力します。</p><label for="date">記録日</label><input type="text" id="date" inputmode="numeric" placeholder="例：2026-11-23" maxlength="16"><p class="muted">例：2026-11-23 または 20261123。初期値は今日の日付です。</p><div id="fields"></div><div class="actions"><button id="save">この内容で履歴を保存</button></div><p class="muted">同じ日に複数回保存すると、別々の履歴として残ります。保存後に編集・削除できます。</p><div id="saveMsg" role="status"></div></div></section><section id="history" class="hide"><div class="panel"><h2>保存履歴</h2><div id="historyList"></div></div></section><section id="trades" class="hide">
   <div class="panel">
     <h2>取引・配当</h2>
     <div class="actions" id="ledgerTabs">
@@ -73,7 +74,7 @@ a{color:#0d579b}
     </div>
     <div id="tradeList"></div>
   </div>
-  <div id="positionsPanel" class="hide"><aside id="positionsAd" class="ad-slot" aria-label="広告枠">広告枠（配信準備中）</aside><div class="panel">
+  <div id="positionsPanel" class="hide"><div class="panel">
     <h2>保有銘柄・銘柄別損益</h2>
     <p class="muted">売買は受渡額と移動平均の取得金額で計算します。受渡額には手数料等が含まれます。総合損益は評価損益と売却損益、受取配当を合算し、手入力した譲渡益税を差し引きます。当日の評価額は手入力の時価・為替を使います。</p>
     <div id="positions"></div>
@@ -143,7 +144,7 @@ a{color:#0d579b}
     <p id="fxStatus" role="status"></p></form>
   </div>
   <div class="panel">
-    <aside id="calendarAd" class="ad-slot" aria-label="広告枠">広告枠（配信準備中）</aside><h2>月別配当カレンダー</h2>
+    <h2>月別配当カレンダー</h2>
     <p class="muted">年額を予定月に均等配分します。今年は受取済みの同銘柄・同口座・同月分を予想から外します。</p>
     <div id="forecastCalendar"></div>
   </div>
@@ -196,6 +197,7 @@ a{color:#0d579b}
     </details>
     <div id="growthEvents"></div>
   </div>
+  <aside id="forecastAd" class="ad-slot" aria-label="広告枠" hidden>広告枠（配信準備中）</aside>
 </section>
 <section id="planning" class="hide">
   <div class="panel">
@@ -255,7 +257,7 @@ a{color:#0d579b}
   </div>
 </section>
 
-<section id="settings" class="hide"><div class="panel"><h2>データ管理</h2><div class="notice">ブラウザの保存データを消すと記録が消える場合があります。定期的にJSONバックアップを保存してください。スマホとPCは自動同期しません。</div><div class="actions"><button id="backup">JSONバックアップ保存</button><button id="restoreBtn" class="secondary">JSONから復元</button></div><input type="file" id="restore" accept=".json,application/json" class="hide"><div id="restoreMsg" role="status"></div><p class="muted">Free版で作成したバックアップを復元できます。</p></div><div class="panel"><h2>バージョン情報</h2><p class="muted">Ver.4。楽天証券の取引CSVと対応するJSONバックアップを読み込めます。</p></div><div class="panel"><h2>プライバシーと免責</h2>
+<section id="settings" class="hide"><div class="panel"><h2>データ管理</h2><div class="notice">ブラウザの保存データを消すと記録が消える場合があります。定期的にJSONバックアップを保存してください。スマホとPCは自動同期しません。</div><div class="actions"><button id="backup">JSONバックアップ保存</button><button id="restoreBtn" class="secondary">JSONから復元</button></div><input type="file" id="restore" accept=".json,application/json" class="hide"><div id="restoreMsg" role="status"></div><p class="muted">Free版で作成したバックアップを復元できます。</p></div><div class="panel"><h2>バージョン情報</h2><p class="muted">Ver.4。楽天証券の取引CSVと対応するJSONバックアップを読み込めます。</p></div><div class="panel"><h2>プライバシーと免責</h2><p>Fukusen FreeはB面が制作した独立したアプリで、特定の証券会社の公式アプリではありません。</p>
 <p>資産・取引・配当・候補・目標はこのブラウザに保存します。CSVとJSONはブラウザ内で処理します。共有端末ではバックアップの保管場所にご注意ください。</p>
 <p>為替の参考レート取得を使うと、Frankfurterに米ドル・円の組み合わせを問い合わせます。資産データは送信しません。<span class="personal-only">本人専用版はアカウント認証が必要です。</span>Free版の広告枠は準備中です。現在、広告サービスへの通信は発生しません。</p>
 <p>本アプリは記録と試算の補助です。株価・配当・為替には更新の遅れや入力誤差があり、税引後の予想額は概算です。取引・税務の判断には証券会社の明細や発行元の情報をご確認ください。</p>
@@ -1169,6 +1171,7 @@ const forecastControls = () => ({day:today(),basis:$('forecastBasis').value,cur:
 function forecastLabel(stats,cur) {
   return maybeMoney(stats.value,cur)+(stats.missing ? '（未集計 '+stats.missing+'件）' : '');
 }
+let forecastHasContent = false;
 function forecastSummary() {
   const {day,basis,cur} = forecastControls();
   const year = Number(day.slice(0,4)), monthNow = Number(day.slice(5,7));
@@ -1227,6 +1230,8 @@ function forecastSummary() {
   renderGoals();
   renderGrowth();
   renderSimulationOptions();
+  forecastHasContent = actualTotal.value !== null || histYears.length > 0 || incoming.value !== null;
+  updateForecastAd();
 }
 const readNumber = (values,key) => csvNumber(String(values.get(key) ?? '').trim());
 let selectedInstrument = null;
@@ -1285,8 +1290,8 @@ $('profileForm').onsubmit = event => {
   } catch (error) { status('profileStatus',error.message,true); }
 };
 function updateForecastAd() {
-  const slot = $('calendarAd');
-  if (slot) slot.classList.toggle('hide',!$('profileBox').classList.contains('hide'));
+  const slot = $('forecastAd');
+  slot.hidden = !forecastHasContent || !$('profileBox').classList.contains('hide') || $('growthDetails').open;
 }
 $('closeProfile').onclick = () => { selectedInstrument = null; $('profileBox').classList.add('hide'); updateForecastAd(); };
 document.addEventListener('click',event => {
@@ -1295,6 +1300,7 @@ document.addEventListener('click',event => {
   tab('forecast');
   profileForm(button.dataset.profileOpen);
 });
+$('growthDetails').addEventListener('toggle',updateForecastAd);
 $('forecastBasis').onchange = $('forecastCurrency').onchange = forecastSummary;
 $('fxForm').onsubmit = event => {
   event.preventDefault();
