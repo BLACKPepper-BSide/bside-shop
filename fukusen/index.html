@@ -1230,7 +1230,7 @@ function forecastSummary() {
   renderGoals();
   renderGrowth();
   renderSimulationOptions();
-  forecastHasContent = actualTotal.value !== null || histYears.length > 0 || incoming.value !== null;
+  forecastHasContent = points.length > 0;
   updateForecastAd();
 }
 const readNumber = (values,key) => csvNumber(String(values.get(key) ?? '').trim());
