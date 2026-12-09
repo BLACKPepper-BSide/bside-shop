@@ -1,3 +1,5 @@
+import {button} from './ui.js';
+
 // Continuous silhouettes and positional zones based on the supplied front/back reference.
 const half = 'C124 7 139 21 141 40 C143 59 134 77 124 83 C122 104 126 107 142 110 C161 114 176 123 179 145 C181 166 183 186 191 205 C200 224 196 242 207 260 C212 268 219 279 217 290 C215 304 207 306 200 300 C187 289 184 275 182 264 C165 239 162 224 156 211 L149 186 C144 203 144 217 149 231 C166 272 160 308 153 339 C150 353 149 362 151 375 C156 401 145 425 144 445 C144 455 148 464 157 473 C166 481 172 487 168 492 C162 501 138 499 128 495 C115 491 116 480 116 468 C117 452 117 432 114 417 C111 393 114 371 114 362 C114 339 113 321 110 302';
 function mirrorPath(path) {
@@ -62,12 +64,12 @@ function torso(back, label, sideLabels, selected, partName) {
 
 const solePath = 'M15 47 C10 35 9 25 13 20 C12 14 15 10 19 11 C20 6 25 5 28 8 C30 1 37 2 40 7 C44 -1 54 1 57 10 C58 16 54 19 55 22 C62 32 58 44 52 56 C45 69 45 78 47 93 C50 108 43 118 32 118 C18 118 16 107 17 95 C18 77 20 65 15 47 Z';
 
-export function bodyGraphic(labels, selected, partName) {
+export function bodyGraphic(labels, selected, partName, view) {
   const soles = ['L','R'].map((side,i) => {
     const key = `sole-${side}`;
     const transform=i?'translate(69 0) scale(-1 1)':'';
     return `<figure><svg viewBox="8 0 54 120" aria-label="${labels[i+4]}">${emitZone(key,solePath,partName,selected,transform)}
-    <g transform="${transform}"><path class="contour" d="${solePath}"/><path class="contour seam" d="M13 39 Q38 23 58 40 M17 93 Q32 84 47 93"/></g></svg><figcaption>${labels[i+4]}</figcaption></figure>`;
+    <g transform="${transform}"><path class="contour" d="${solePath}"/><path class="contour seam" d="M13 39 Q38 23 58 40 M17 93 Q32 84 47 93"/></g></svg><figcaption>${button(labels[i+4],'body-part',{value:key,pressed:selected.has(key)})}</figcaption></figure>`;
   }).join('');
-  return `<div class="anatomy"><div class="silhouettes">${torso(false,labels[0],labels[2],selected,partName)}${torso(true,labels[1],labels[3],selected,partName)}</div><div class="soles">${soles}</div></div>`;
+  return `<div class="anatomy" data-body-view="${view}"><div class="silhouettes">${view!=='back'?torso(false,labels[0],labels[2],selected,partName):''}${view!=='front'?torso(true,labels[1],labels[3],selected,partName):''}</div><div class="soles">${soles}</div></div>`;
 }

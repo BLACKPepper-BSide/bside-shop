@@ -2,11 +2,14 @@ import {button,checkbox,empty,esc,field,icon,select,subhead} from './ui.js';
 import {reading,shuffle} from './model.js';
 import {defaultListen,phraseDeck,scenes,setPhraseLearned,setNumberLearned,lastNumberMistakes,remember} from './study-data.js';
 import {limits,numberGroups,numberLabel,numberLesson,numberNotes,numberQuestions,parseNumberInput,resolveNumber} from './numbers.js';
-import {createListenPlayer} from './study-speech.js';
+import {createListenPlayer,slowSpeechRate} from './study-speech.js?v=14-qa';
 
 export const studyPages=['learn','study-scenes','study-card','study-review','study-listen','study-numbers','study-number-quiz'];
 const names={en:'英語',zh:'中国語',ko:'韓国語'};
 const cards=[
+  ['マイフレーズの学習','登録した言葉を覚える','book','study-begin','mine'],
+  ['マイフレーズの復習','未学習・苦手を復習','resume','study-begin','mine-review'],
+  ['フレーズクイズ','意味と読み上げを確認','quiz','go','quiz'],
   ['まずはこれだけ','よく使う20フレーズ','star','study-begin','first'],
   ['場面別に覚える','受付からお見送りまで','book','go','study-scenes'],
   ['聞いて覚える','日本語と外国語を連続再生','sound','study-listen-open',''],
@@ -14,7 +17,7 @@ const cards=[
   ['数字・時間・料金','読み方と聞き取り','numbers','study-numbers-open',''],
   ['前回の続きから','最後の学習位置へ','resume','study-resume',''],
 ];
-const groupLabel=id=>({first:'まずはこれだけ',all:'すべてのフレーズ',review:'苦手を復習'}[id]??scenes.find(s=>s.id===id)?.label??'学習カード');
+const groupLabel=id=>({first:'まずはこれだけ',all:'すべてのフレーズ',review:'苦手を復習',mine:'マイフレーズの学習','mine-review':'マイフレーズの復習'}[id]??scenes.find(s=>s.id===id)?.label??'学習カード');
 const groups=[['first','まずはこれだけ'],['all','すべてのフレーズ'],...scenes.map(s=>[s.id,s.label])];
 const contextChoices=[['number','基本の数字'],['minutes','施術時間'],['time','予約時刻'],['price','料金'],['people','人数']];
 const modeChoices=[['choose','音声を聞いて選ぶ'],['input','音声を聞いて入力する'],['read','数字を見て外国語を選ぶ']];
@@ -136,7 +139,7 @@ export function createStudy({state,lang,phrases,commit,go,draw,toast,speech,page
   function audioButtons(text,rate=1){
     const off=unsupported();
     return button('通常速度','study-say',{value:JSON.stringify([text,rate]),symbol:'sound',disabled:off})
-      +button('ゆっくり','study-say',{value:JSON.stringify([text,.55]),symbol:'sound',disabled:off});
+      +button('ゆっくり','study-say',{value:JSON.stringify([text,slowSpeechRate(rate)]),symbol:'sound',disabled:off});
   }
   async function say(text,rate){
     if(unsupported()){toast('この言語の音声を利用できません。端末の読み上げ設定をご確認ください。');return;}
@@ -149,12 +152,14 @@ export function createStudy({state,lang,phrases,commit,go,draw,toast,speech,page
       <progress value="${count}" max="${total||1}" aria-label="${title}"></progress></div>`;
   }
   function home(){
-    const known=deck('all'),knownCount=counts(known,progress());
+    const mine=deck('mine'),known=deck('all').filter(p=>!Number.isSafeInteger(p.id));
+    const knownCount=counts(known,progress()),mineCount=counts(mine,progress());
     const numCount=counts(allRows,numericProgress());
     const completion=known.length?Math.round(100*knownCount/known.length):0;
     return subhead('学習')+`<section class="panel stack study-overview">
       <div class="section-head"><h3>${names[lang()]}の学習達成率</h3><strong class="study-percent">${completion}%</strong></div>
-      ${progressView('覚えたフレーズ',knownCount,known.length)}
+      ${progressView('覚えた内蔵フレーズ',knownCount,known.length)}
+      ${progressView('覚えたマイフレーズ',mineCount,mine.length)}
       ${progressView('覚えた数字・表現',numCount,allRows.length)}
     </section>
     <div class="study-home-grid">${cards.map(([label,description,symbol,action,value])=>`<button type="button" class="study-tile" data-action="${action}" data-value="${value}" ${action==='study-resume'&&!last()?'disabled':''}>
@@ -315,7 +320,7 @@ export function createStudy({state,lang,phrases,commit,go,draw,toast,speech,page
     const id=++activeSpeech;
     qPending=true;
     draw();
-    const result=await speech.speak(numberLesson(question.kind,question.value,lang()).text,lang(),qSlow ? .55 : 1);
+    const result=await speech.speak(numberLesson(question.kind,question.value,lang()).text,lang(),qSlow ? slowSpeechRate(1) : 1);
     if(id!==activeSpeech||q!==before)return;
     qPending=false;
     if(result==='end')q.heard=true;

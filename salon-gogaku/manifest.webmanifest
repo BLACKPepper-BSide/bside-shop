@@ -6,23 +6,29 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#795844",
-  "theme_color": "#795844",
+  "background_color": "#F8F6EE",
+  "theme_color": "#234D40",
   "icons": [
     {
-      "src": "./salon-gogaku-192.png",
+      "src": "./salon-gogaku-green-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./salon-gogaku-512.png",
+      "src": "./salon-gogaku-green-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./salon-gogaku-maskable.png",
+      "src": "./salon-gogaku-green-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./salon-gogaku-green-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

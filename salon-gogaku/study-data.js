@@ -47,12 +47,13 @@ export function phraseDeck(phrases,state,lang,group){
     return firstPhrases.map(key=>keys.get(key)).filter(Boolean);
   }
   if(group==='all')return active;
-  if(group==='review'){
+  if(group==='mine')return active.filter(p=>Number.isSafeInteger(p.id));
+  if(group==='review'||group==='mine-review'){
     const statuses=stateOf(state,lang),answers=new Map();
     [...state.quizAttempts].sort((a,b)=>Date.parse(a.createdAt)-Date.parse(b.createdAt))
       .forEach(q=>{if(q.lang===lang)answers.set(q.phraseKey,q.correct);});
     const score=p=>answers.get(p.key)===false?0:statuses.get(p.key)==='review'?1:!statuses.has(p.key)?2:3;
-    return active.filter(p=>score(p)<3).sort((a,b)=>score(a)-score(b));
+    return active.filter(p=>score(p)<3&&(group==='review'||Number.isSafeInteger(p.id))).sort((a,b)=>score(a)-score(b));
   }
   if(group==='posture')return active.filter(p=>postureKeys.has(p.key));
   const scene=scenes.find(item=>item.id===group);

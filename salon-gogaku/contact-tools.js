@@ -1,15 +1,15 @@
 import {button,empty,esc,icon,subhead} from './ui.js';
 
-const emptyPocket='よく使うフレーズを登録して、自分専用のポケットを作りましょう。';
+const emptyPocket='登録済みのフレーズはありません。';
 const addPocket=()=>button('フレーズを追加','go',{value:'pocket-add',symbol:'plus',className:'primary'});
 
 function pocketList(rows,lang,editing=false){
   return `<ol class="pocket-list">${rows.map((phrase,index)=>{
     const translation=phrase[lang];
     return `<li class="pocket-item">
-      <button type="button" class="pocket-phrase" data-action="pocket-play" data-value="${esc(phrase.key)}" ${translation?'':'disabled'}>
+      <button type="button" class="pocket-phrase" data-action="pocket-play" data-value="${esc(phrase.key)}" >
         <span><strong lang="${lang}">${esc(translation||'この言語の翻訳は未登録です')}</strong><small lang="ja">${esc(phrase.ja)}</small></span>
-        ${icon('sound')}
+        ${translation?icon('sound'):''}
       </button>
       ${editing?`<div class="actions pocket-controls">
         ${button('上へ','pocket-up',{value:phrase.key,title:`${phrase.ja}を上へ`,disabled:index===0})}
@@ -22,14 +22,14 @@ function pocketList(rows,lang,editing=false){
 export function pocketSection(rows,lang){
   return `<section class="panel pocket-panel stack" aria-labelledby="pocket-heading">
     <div class="section-head"><h2 id="pocket-heading">フレーズポケット</h2>
-      ${rows.length?button('編集','go',{value:'pocket',className:'quiet'}):''}</div>
-    ${rows.length?pocketList(rows,lang):`<p>${emptyPocket}</p><div>${addPocket()}</div>`}
+      ${rows.length?button('すべて見る','go',{value:'pocket',className:'quiet'}):''}</div>
+    ${rows.length?pocketList(rows.slice(0,2),lang):`<div>${addPocket()}</div>`}
   </section>`;
 }
 export function pocketEditor(rows,lang){
   return subhead('フレーズポケット')+`<section class="panel stack">
     ${rows.length?pocketList(rows,lang,true):`<p>${emptyPocket}</p>`}
-    <div>${addPocket()}</div>
+    <div class="actions">${addPocket()}${button('お気に入り','go',{value:'favorites',symbol:'star'})}</div>
   </section>`;
 }
 export function pocketPicker(query,rows,saved){

@@ -1,3 +1,5 @@
+export const slowSpeechRate=normal=>Number((normal*.72).toFixed(3));
+
 const locale={ja:'ja-JP',en:'en-US',zh:'zh-CN',ko:'ko-KR'};
 
 export function createStudySpeech({synthesis,Utterance,audio,hidden=()=>false}){
@@ -11,11 +13,13 @@ export function createStudySpeech({synthesis,Utterance,audio,hidden=()=>false}){
       synthesis.cancel();
     }
   }
-  function speak(text,lang,rate){
+  function speak(text,lang,rate,{allowAutomaticVoice=false}={}){
     cancel();
-    if(!supports(lang)||hidden())return Promise.resolve('unavailable');
+    if(!text||!synthesis||!Utterance||!locale[lang]||hidden())return Promise.resolve('unavailable');
+    const available=synthesis.getVoices();
+    const voices=available.filter(v=>v.lang.toLowerCase().split(/[-_]/)[0]===lang);
+    if(!voices.length&&(!allowAutomaticVoice||available.length))return Promise.resolve('unavailable');
     const options=audio();
-    const voices=synthesis.getVoices().filter(v=>v.lang.toLowerCase().split(/[-_]/)[0]===lang);
     return new Promise(resolve=>{
       const finish=result=>{
         if(pending!==finish)return;
@@ -25,16 +29,19 @@ export function createStudySpeech({synthesis,Utterance,audio,hidden=()=>false}){
         resolve(result);
       };
       pending=finish;
-      const timeout=setTimeout(()=>{finish('unavailable');synthesis.cancel();},Math.max(8000,Math.min(40000,text.length*400)));
+      const durationLimit=Math.max(8000,Math.min(120000,text.length*400/Math.min(1,rate)));
+      const timeout=setTimeout(()=>{finish('unavailable');synthesis.cancel();},durationLimit);
       utterance=new Utterance(text);
       utterance.lang=locale[lang];
       utterance.voice=voices.find(v=>v.voiceURI===options.voices[lang])
-        ??voices.find(v=>v.localService&&v.lang===locale[lang])??voices.find(v=>v.localService)??voices[0];
+        ??voices.find(v=>v.localService&&v.lang===locale[lang]&&v.default)
+        ??voices.find(v=>v.localService&&v.lang===locale[lang])??voices.find(v=>v.localService)
+        ??voices.find(v=>v.lang===locale[lang])??voices[0]??null;
       utterance.volume=options.volume;
       utterance.pitch=options.pitch;
       utterance.rate=rate;
       utterance.onend=()=>finish('end');
-      utterance.onerror=()=>finish('unavailable');
+      utterance.onerror=e=>finish(['canceled','interrupted'].includes(e.error)?'cancelled':'unavailable');
       try{synthesis.speak(utterance);}
       catch{finish('unavailable');}
     });
