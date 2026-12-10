@@ -1,6 +1,7 @@
 export const slowSpeechRate=normal=>Number((normal*.72).toFixed(3));
 
-const locale={ja:'ja-JP',en:'en-US',zh:'zh-CN',ko:'ko-KR'};
+import {languageInfo} from './languages.js?v=15-hi-qa';
+const locale={ja:'ja-JP',...Object.fromEntries(Object.entries(languageInfo).map(([id,item])=>[id,item.locale]))};
 
 export function createStudySpeech({synthesis,Utterance,audio,hidden=()=>false}){
   let pending;

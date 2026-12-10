@@ -1,15 +1,22 @@
 import {button,empty,esc,field,icon,select,subhead,textarea} from './ui.js';
 
+import {languageInfo,languageLabels} from './languages.js?v=15-hi-qa';
+
 export const isMyPhrase=phrase=>Number.isSafeInteger(phrase.id);
 export const searchSources=[['all','すべて'],['builtin','内蔵'],['custom','マイフレーズ']];
 
-export function externalLinks(query,lang){
+export function externalTranslation(query='',lang){
   const translate=new URL('https://translate.google.com/');
-  translate.search=new URLSearchParams({sl:'ja',tl:lang==='zh'?'zh-CN':lang,text:query,op:'translate'});
+  translate.search=new URLSearchParams({sl:'ja',op:'translate'});
+  if(lang)translate.searchParams.set('tl',lang==='zh'?'zh-CN':lang);
+  if(query)translate.searchParams.set('text',query);
+  return translate.href;
+}
+export function externalLinks(query,lang){
   const search=new URL('https://www.google.com/search');
-  const language={en:'英語',zh:'中国語',ko:'韓国語'}[lang];
+  const language=languageInfo[lang].picker??languageLabels[lang];
   search.search=new URLSearchParams({q:`${query} ${language} 言い方`,hl:'ja'});
-  return [translate.href,search.href];
+  return [externalTranslation(query,lang),search.href];
 }
 
 export function searchBox(query){

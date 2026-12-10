@@ -1,4 +1,6 @@
-import {parseArrivalTime} from './reception.js';
+import {parseArrivalTime} from './reception.js?v=15-hi-qa';
+
+import {numberLocales} from './languages.js?v=15-hi-qa';
 
 const enSmall='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
 const enTens='  twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
@@ -80,6 +82,8 @@ const dayEnglish=(n,kana=false)=>n<=20?(kana?ordKana:ordSmall)[n]:n===30?(kana?'
 const koMonth=m=>m===6?'유월':m===10?'시월':korean(m)+'월';
 
 export function numberLesson(kind,value,lang){
+  const localized=numberLocales.get(lang);
+  if(localized)return localized.hindiLesson(kind,value);
   const n=Number(value);
   if(kind==='time'){
     const [h,m]=value.split(':').map(Number);
@@ -208,7 +212,7 @@ export const numberGroups=[
     ...weekdays.map((args,i)=>fixed('weekday:'+i,...args)),...dates.map((args,i)=>fixed('day-ref:'+i,...args)),
   ]],
 ];
-export const resolveNumber=(row,lang)=>row.translations?.[lang]??numberLesson(row.kind,row.value,lang);
+export const resolveNumber=(row,lang)=>row.translations?.[lang]??numberLocales.get(lang)?.hiFixed[row.id]??numberLesson(row.kind,row.value,lang);
 export const numberNotes={
   number:{
     en:'21〜99は十の位＋一の位。21は twenty-one。13〜19の -teen と、30〜90の -ty はアクセントと語尾に注目。',
@@ -224,7 +228,9 @@ export const numberNotes={
   people:{en:'1名は one person。2名以上は people を使います。',zh:'人数を丁寧に数えるときは 位。2名は 両に当たる 两 を使い、两位 と読みます。',ko:'人数を丁寧に数えるときは固有数詞＋분。お一人様は 한 분、お二人様は 두 분 です。'},
   date:{en:'日付の「日」は序数。5月1日は May first と読みます。',zh:'月・日は漢数字を使います。日付の「日」は 日、会話では 号 も使います。',ko:'月・日は漢数詞。6月は 유월、10月は 시월 と読みます。'},
 };
+export const numberNote=(kind,lang)=>numberNotes[kind]?.[lang]??numberLocales.get(lang)?.hiNumberNotes[kind];
 const basicPairs={
+  hi:[[14,40],[19,99],[29,39],[35,45],[56,66],[67,77],[59,69]],
   en:[[15,50],[13,30],[14,40],[16,60],[17,70],[18,80],[19,90]],
   zh:[[14,40],[4,10],[44,14],[17,70],[7,17],[12,20],[25,52]],
   ko:[[16,60],[17,70],[18,80],[14,40],[15,50],[19,90],[13,30]],

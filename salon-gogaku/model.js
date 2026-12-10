@@ -1,7 +1,8 @@
-import data from './phrases.js';
-import {newStudy,readStudy} from './study-data.js';
+import data from './phrases.js?v=15';
+import {newStudy,readStudy} from './study-data.js?v=15-hi-qa';
 
-export const languages=['en','zh','ko'];
+import {defaultLanguages,languageSettings,languages} from './languages.js?v=15-hi-qa';
+export {languages};
 export const categories=[...data.serviceCategories,data.dailyCategory];
 export const priceKinds={regular:'通常料金',holiday:'土日祝料金',member:'アプリ・会員価格',special:'特別料金'};
 export const limits=[15,30,45,60,75,90,105,120,135,150];
@@ -14,7 +15,7 @@ const menuTemplates = [
 ];
 
 export const newState=()=>({
-  app:'bside-salon-phrases',version:1,language:'en',favorites:[],pocket:[],progress:[],learningHistory:[],
+  app:'bside-salon-phrases',version:1,language:'en',languageSettings:languageSettings(),favorites:[],pocket:[],progress:[],learningHistory:[],
   customPhrases:[],phraseOverrides:[],hiddenPhrases:[],quizAttempts:[],nextPhraseId:1,fontSize:18,
   menus:menuTemplates.map(([id,name,description,scope,oil,durations])=>({
     id,name,description,scope,oil,durations,minimum:15,combine:true,visible:true,prices:{},
@@ -26,11 +27,11 @@ export function listPhrases(state) {
   const overrides=new Map(state.phraseOverrides.map(p=>[p.key,p]));
   const hidden=new Set(state.hiddenPhrases);
   return [
-    ...data.phrases.filter(p=>!hidden.has(p.key)).map(p=>overrides.get(p.key)??p),
+    ...data.phrases.filter(p=>!hidden.has(p.key)).map(p=>overrides.has(p.key)?{...p,...overrides.get(p.key)}:p),
     ...state.customPhrases.map(p=>({...p,key:`u${p.id}`})),
   ];
 }
-export const reading=(p,l)=>p[l+'Reading']??p.zhPinyin??'';
+export const reading=(p,l)=>p[l+'Reading']??(l==='zh'?p.zhPinyin:'')??'';
 export const shuffle=items=>{
   const result=[...items];
   for(let i=result.length-1;i>0;i--){
@@ -156,14 +157,14 @@ const bounded=(x,max=400)=>typeof x==='string'&&x.length<=max;
 const yearDate=x=>typeof x==='string'&&Number.isFinite(Date.parse(x));
 const isRecord=(x,fn)=>object(x)&&Object.entries(x).every(([key,value])=>fn(key,value));
 const localPhrase=p=>object(p)&&bounded(p.ja,200)&&p.ja.trim()&&bounded(p.category,40)
-  &&languages.every(l=>bounded(p[l])&&bounded(p[l+'Reading']));
+  &&languages.every(l=>(p[l]===undefined||bounded(p[l]))&&(p[l+'Reading']===undefined||bounded(p[l+'Reading'])));
 const statuses=['learned','review'];
 const modes=['toJa','toForeign','listen'];
 const validKey=key=>bounded(key,80)&&!!key;
 const baseKeys=new Set(data.phrases.map(p=>p.key));
 const idOK=id=>bounded(id,80)&&/^[a-zA-Z0-9-]+$/.test(id);
-const translated=o=>object(o)&&['ja',...languages].every(l=>bounded(o[l],800));
-const validMenu=m=>object(m)&&idOK(m.id)&&translated(m.name)&&['ja',...languages].every(l=>m.name[l].trim())&&translated(m.description)
+const translated=o=>object(o)&&['ja',...defaultLanguages].every(l=>bounded(o[l],800))&&(o.hi===undefined||bounded(o.hi,800));
+const validMenu=m=>object(m)&&idOK(m.id)&&translated(m.name)&&['ja',...defaultLanguages].every(l=>m.name[l].trim())&&translated(m.description)
   &&translated(m.scope)&&Array.isArray(m.durations)&&m.durations.length>0
   &&m.durations.every(validDuration)&&new Set(m.durations).size===m.durations.length
   &&validDuration(m.minimum)&&m.durations.some(d=>d>=m.minimum)
@@ -194,10 +195,12 @@ export function importBackup(raw){
       ||!raw.customPhrases.every(p=>Number.isSafeInteger(p.id)&&p.id>0)
       ||new Set(raw.customPhrases.map(p=>p.id)).size!==raw.customPhrases.length
       ||!Number.isSafeInteger(raw.nextPhraseId)||raw.nextPhraseId<1)return fail();
-    for(const key of Object.keys(state))if(!['study','pocket','fontSize'].includes(key))state[key]=raw[key];
+    for(const key of Object.keys(state))if(!['study','pocket','fontSize','languageSettings'].includes(key))state[key]=raw[key];
     const available=new Set(listPhrases(state).map(p=>p.key));
     state.pocket=[...new Set(raw.pocket??[])].filter(key=>available.has(key));
     state.study=readStudy(raw.study);
+    state.languageSettings=languageSettings(raw.languageSettings);
+    if(!state.languageSettings.visible.includes(state.language))state.language=state.languageSettings.visible[0];
     state.fontSize=[18,20,24].includes(raw.fontSize)?raw.fontSize:18;
   }else{
     state.favorites=[...new Set(raw.favorites)];

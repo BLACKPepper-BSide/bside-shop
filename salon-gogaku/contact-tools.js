@@ -49,15 +49,16 @@ export const gestureText={
   ja:'施術中、力加減のご希望がありましたら、手のジェスチャーでお知らせください。痛みや不快感がある場合は、すぐにお知らせください。',
   en:"If you'd like more or less pressure during the massage, please let me know with a hand gesture. If you feel any pain or discomfort, please let me know right away.",
   zh:'按摩时，如果您希望力度重一点或轻一点，请用手势告诉我。如果觉得疼或不舒服，请马上告诉我。',
+  hi:'अगर मालिश के दौरान आप दबाव बढ़ाना या कम करना चाहें, तो कृपया हाथ के इशारे से बताइए। अगर दर्द या असहजता महसूस हो, तो तुरंत बताइए।',
   ko:'마사지 중에 압을 더 세게 하거나 약하게 하고 싶으시면 손짓으로 알려 주세요. 통증이 있거나 불편하시면 바로 말씀해 주세요.',
 };
 export const gestures=[
-  {symbol:'☝️',ja:'もう少し強く',en:'Stronger',zh:'请再用力一点',ko:'조금 더 세게'},
-  {symbol:'👇',ja:'もう少し弱く',en:'Softer',zh:'请轻一点',ko:'조금 더 약하게'},
-  {symbol:'👌',ja:'ちょうどいい',en:'Just right',zh:'力度正好',ko:'딱 좋아요'},
-  {symbol:'✋',ja:'止めてください',en:'Please stop',zh:'请停下',ko:'멈춰 주세요'},
+  {symbol:'☝️',ja:'もう少し強く',en:'Stronger',zh:'请再用力一点',ko:'조금 더 세게',hi:'थोड़ा ज़्यादा दबाव'},
+  {symbol:'👇',ja:'もう少し弱く',en:'Softer',zh:'请轻一点',ko:'조금 더 약하게',hi:'थोड़ा कम दबाव'},
+  {symbol:'👌',ja:'ちょうどいい',en:'Just right',zh:'力度正好',ko:'딱 좋아요',hi:'दबाव ठीक है'},
+  {symbol:'✋',ja:'止めてください',en:'Please stop',zh:'请停下',ko:'멈춰 주세요',hi:'कृपया रुक जाइए'},
 ];
-const gestureTitle={en:'Pressure gestures',zh:'力度手势',ko:'마사지 압 손짓 안내'};
+const gestureTitle={en:'Pressure gestures',zh:'力度手势',ko:'마사지 압 손짓 안내',hi:'दबाव बताने के लिए हाथ के इशारे'};
 
 export function gestureLink(){
   return button('ジェスチャー案内','gesture-open',{symbol:'pressure',className:'gesture-link'});

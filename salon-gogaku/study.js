@@ -1,11 +1,11 @@
 import {button,checkbox,empty,esc,field,icon,select,subhead} from './ui.js';
-import {reading,shuffle} from './model.js';
-import {defaultListen,phraseDeck,scenes,setPhraseLearned,setNumberLearned,lastNumberMistakes,remember} from './study-data.js';
-import {limits,numberGroups,numberLabel,numberLesson,numberNotes,numberQuestions,parseNumberInput,resolveNumber} from './numbers.js';
-import {createListenPlayer,slowSpeechRate} from './study-speech.js?v=14-qa';
+import {reading,shuffle} from './model.js?v=15-hi-qa';
+import {defaultListen,phraseDeck,scenes,setPhraseLearned,setNumberLearned,lastNumberMistakes,remember} from './study-data.js?v=15-hi-qa';
+import {limits,numberGroups,numberLabel,numberLesson,numberNote,numberQuestions,parseNumberInput,resolveNumber} from './numbers.js?v=15-hi-qa';
+import {createListenPlayer,slowSpeechRate} from './study-speech.js?v=15-hi-qa';
 
 export const studyPages=['learn','study-scenes','study-card','study-review','study-listen','study-numbers','study-number-quiz'];
-const names={en:'英語',zh:'中国語',ko:'韓国語'};
+import {languageLabels as names} from './languages.js?v=15-hi-qa';
 const cards=[
   ['マイフレーズの学習','登録した言葉を覚える','book','study-begin','mine'],
   ['マイフレーズの復習','未学習・苦手を復習','resume','study-begin','mine-review'],
@@ -282,7 +282,7 @@ export function createStudy({state,lang,phrases,commit,go,draw,toast,speech,page
       </form>
       ${freeResult?numberRow(freeResult,false):''}
     </details>
-    ${numberNotes[sheet]?.[lang()]?`<p class="panel study-note">${numberNotes[sheet][lang()]}</p>`:''}
+    ${numberNote(sheet,lang())?`<p class="panel study-note">${numberNote(sheet,lang())}</p>`:''}
     ${sheet==='review'?'<h3 class="study-section-label">まだ覚えていない数字・表現</h3>':''}
     ${rows.map(row=>numberRow(row)).join('')||empty('復習する項目はありません。')}`;
   }

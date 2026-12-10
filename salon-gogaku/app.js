@@ -1,21 +1,21 @@
-import data from './phrases.js';
-import {renderAdPage} from './ads.js?v=14-qa';
+import data from './phrases.js?v=15';
+import {renderAdPage} from './ads.js?v=15-hi-qa';
 import {bodyGraphic} from './body.js?v=14-green';
-import {activeCap,makeGuestScreen,makeReception,parseArrivalTime,statusText} from './reception.js';
+import {activeCap,makeGuestScreen,makeReception,parseArrivalTime,statusText,menuTranslation} from './reception.js?v=15-hi-qa';
 import {ad,button,checkbox,empty,esc,field,icon,select,subhead,textarea} from './ui.js';
-import {categories,courseStatus,limits,mixMenuOptions,singleMenuTimes,durationsFor,importBackup,languages,listPhrases,makeQuiz,newState,priceKinds,reading,searchPhrases,validDuration} from './model.js';
+import {categories,courseStatus,limits,mixMenuOptions,singleMenuTimes,durationsFor,importBackup,languages,listPhrases,makeQuiz,newState,priceKinds,reading,searchPhrases,validDuration} from './model.js?v=15-hi-qa';
 
-import {createStudy,studyPages} from './study.js?v=14-qa';
-import {createStudySpeech,slowSpeechRate} from './study-speech.js?v=14-qa';
-import {gestureLink,gestureScreen,pocketEditor,pocketOptions,pocketPicker,pocketSection} from './contact-tools.js';
+import {createStudy,studyPages} from './study.js?v=15-hi-qa';
+import {createStudySpeech,slowSpeechRate} from './study-speech.js?v=15-hi-qa';
+import {gestureLink,gestureScreen,pocketEditor,pocketOptions,pocketPicker,pocketSection} from './contact-tools.js?v=15';
 
-import {draftValues,isMyPhrase,myPhraseEditor,noResults,searchBox,searchScreen,searchSources} from './phrase-library.js';
+import {draftValues,externalTranslation,isMyPhrase,myPhraseEditor,noResults,searchBox,searchScreen,searchSources} from './phrase-library.js?v=15-hi-qa';
 
 const $=id=>document.getElementById(id);
 const main=$('main');
 const dialog=$('customer');
 const STORAGE='bside-salon-phrases-v1';
-const languageLabels={en:'英語',zh:'中国語',ko:'韓国語'};
+import {defaultLanguages,languageInfo,languageLabels,languageSettings,loadLanguage} from './languages.js?v=15-hi-qa';
 const categoryLabels=['受付・予約','メニュー案内','問診・注意事項','着替え・施術前','施術中','施術後','お会計','日常会話'];
 const tools=[
   ['pressure','力加減'],['pain','痛みの確認'],['body','お疲れの部位'],['posture','姿勢の指示'],
@@ -23,7 +23,7 @@ const tools=[
 const tabs=[['home','接客','home'],['search','検索','search'],['pocket','ポケット','pocket'],['learn','学習','book'],['settings','設定','gear']];
 const workPages=new Set(['settings','menus','menu-edit','backup','phrase-settings','phrase-edit']);
 const adPlacement={...Object.fromEntries(studyPages.map(id=>[id,'top'])),quiz:'top',backup:'top',settings:'bottom','menu-edit':'bottom'};
-const speakSamples={en:'Welcome. Please make yourself comfortable.',zh:'欢迎光临，请您放松。',ko:'어서 오세요. 편하게 계세요.'};
+const speakSamples={en:'Welcome. Please make yourself comfortable.',zh:'欢迎光临，请您放松。',ko:'어서 오세요. 편하게 계세요.',hi:'नमस्ते, आपका स्वागत है। कृपया आराम से रहिए।'};
 let state=newState();
 let startupError='';
 try {
@@ -54,10 +54,11 @@ let quiz=null,quizMode='toJa',quizPool='all',editId='',installPrompt=null,custom
 const bodySelection=new Set();
 const reception={cap:'all',other:0,time:'',wait:'',course:{},priceKind:'auto',showPrices:null};
 let guest=null,pocketQuery='',gestureFrom='home';
-let toastTimer;
+let toastTimer,languageRequest=0,visitorLanguage='',visitorSearch='';
+const contactPages=new Set(['home','category','guest','language-assist','pressure','pain','body','posture','search','pocket','pocket-add','favorites','gestures']);
 let bodyKeyboardFocus=false;
 const synth=window.speechSynthesis;
-const currentLang=()=>state.language;
+const currentLang=()=>contactPages.has(page)&&visitorLanguage?visitorLanguage:state.language;
 const phrases=()=>listPhrases(state);
 const phraseByKey=key=>phrases().find(p=>p.key===key);
 const isFavorite=key=>state.favorites.includes(key);
@@ -91,7 +92,7 @@ function voiceOptions(lang){
 async function speak(text,rate=state.audio.rate,lang=currentLang()){
   if(!text)return;
   if(!synth||typeof SpeechSynthesisUtterance==='undefined'){toast('このブラウザは読み上げに対応していません。');return;}
-  if(!voiceOptions(lang).length&&synth.getVoices().length){
+  if(!voiceOptions(lang).length&&(lang==='hi'||synth.getVoices().length)){
     toast(`${languageLabels[lang]}の音声を端末に追加してください。`);
     return;
   }
@@ -108,15 +109,16 @@ function drawCustomer(){
   dialog.scrollTop=0;
   const {content,phrase}=customerContent;
   const lang=currentLang(),text=content[lang];
-  const labels={en:['Read aloud','Close'],zh:['朗读','关闭'],ko:['읽어 주기','닫기']}[lang];
+  const spoken=lang==='hi'?content.hiSpeech??text:text;
+  const labels={en:['Read aloud','Close'],zh:['朗读','关闭'],ko:['읽어 주기','닫기'],hi:['सुनें','बंद करें']}[lang];
   const expanded=dialog.dataset.presentation==='open';
   dialog.innerHTML=`<div class="line-wrap"><span>${languageLabels[lang]}</span>${button(expanded?labels[1]:'閉じる','close-dialog',{className:'quiet'})}</div>
     <div class="customer-text"><h2 id="customer-title" lang="${lang}">${text?esc(text):'この言語の翻訳は未登録です'}</h2>
     ${!expanded&&phrase&&isMyPhrase(phrase)?'<small class="source-note">マイフレーズ · 利用者が登録した翻訳</small>':''}
     ${!expanded&&phrase&&reading(phrase,lang)?`<small>${esc(reading(phrase,lang))}</small>`:''}
     <p>${esc(content.ja)}</p></div>
-    <div class="actions">${button(expanded?labels[0]:'読み上げ','speak',{value:text,symbol:'sound',className:'primary',disabled:!text})}
-    ${button(expanded?{en:'Slow',zh:'慢速朗读',ko:'천천히 읽기'}[lang]:'ゆっくり','speak-slow',{value:text,disabled:!text})}
+    <div class="actions">${button(expanded?labels[0]:'読み上げ','speak',{value:spoken,symbol:'sound',className:'primary',disabled:!text})}
+    ${button(expanded?{en:'Slow',zh:'慢速朗读',ko:'천천히 읽기',hi:'धीमी गति से सुनें'}[lang]:'ゆっくり','speak-slow',{value:spoken,disabled:!text})}
     ${expanded?'':button('全画面で表示','expand-dialog',{symbol:'screen',disabled:!text})}
     ${expanded?'':button('翻訳文をコピー','copy-translation',{disabled:!text})}
     ${!expanded&&phrase?button(isFavorite(phrase.key)?'お気に入り済み':'お気に入り','favorite',{value:phrase.key,symbol:'star',pressed:isFavorite(phrase.key)}):''}
@@ -124,10 +126,29 @@ function drawCustomer(){
       value:phrase.key,symbol:'plus',pressed:inPocket(phrase.key)}):''}</div>`;
 }
 function languagePicker(){
-  return `<div class="langs" role="group" aria-label="利用言語">${languages.map(l=>button(languageLabels[l],'language',{value:l,pressed:l===currentLang(),disabled:page==='quiz'&&quiz&&!quiz.done})).join('')}</div>`;
+  const visible=state.languageSettings.order.filter(id=>state.languageSettings.visible.includes(id)||id===currentLang());
+  return `<div class="langs" data-count="${visible.length}" role="group" aria-label="利用言語">${visible.map(l=>button(languageInfo[l].picker??languageLabels[l],'language',{value:l,pressed:l===currentLang(),disabled:page==='quiz'&&quiz&&!quiz.done})).join('')}</div>`;
+}
+function languageAssist(){
+  return `${subhead('表示する言語を選んでください')}
+    <section class="panel stack language-assist" aria-label="Choose your language">
+      <p lang="en">Choose your language</p>
+      <div class="language-assist-list">
+        ${languages.map(id=>`<button type="button" data-action="visitor-language" data-value="${id}">
+          <strong lang="${id}">${esc(languageInfo[id].native)}</strong><small lang="ja">${esc(languageLabels[id])}</small>
+        </button>`).join('')}
+        <a class="action-link" href="${esc(externalTranslation(visitorSearch))}" target="_blank" rel="noopener noreferrer">
+          <strong lang="en">Other languages</strong><small lang="ja">その他の言語 · Google翻訳</small>
+        </a>
+      </div>
+    </section>`;
 }
 function home(){
-  return `<form class="home-search" data-form="home-search">${searchBox('')}<button class="primary">検索</button></form>
+  return `<div class="home-language-assist">
+    ${button('お客様の言語が分からないとき','visitor-choose')}
+    ${visitorLanguage?`<div class="visitor-language-indicator"><span>接客中の言語　${esc(languageLabels[visitorLanguage])}（今回のみ）</span>
+      ${button('普段の言語に戻す','visitor-reset',{className:'quiet'})}</div>`:''}
+    </div><form class="home-search" data-form="home-search">${searchBox('')}<button class="primary">検索</button></form>
     <div id="home-search-results" aria-live="polite"></div>
     <section class="home-section" aria-labelledby="quick-title">
       <h2 id="quick-title">よく使う機能</h2>
@@ -176,6 +197,7 @@ function answerScreen(kind){
   </section>`;
 }
 const figureLabels={
+  hi:['सामने','पीछे','दायाँ · बायाँ','बायाँ · दायाँ','बायाँ तलवा','दायाँ तलवा','जहाँ थकान या खिंचाव महसूस हो, कृपया वहाँ टैप करें।','चयन हटाएँ'],
   en:['Front','Back','R · L','L · R','Left sole','Right sole','Tap the areas that feel tired or tense.','Clear'],
   zh:['正面','背面','右 · 左','左 · 右','左脚底','右脚底','请点选感到疲劳或紧绷的部位。','清除'],
   ko:['앞면','뒷면','오른쪽 · 왼쪽','왼쪽 · 오른쪽','왼쪽 발바닥','오른쪽 발바닥','뻐근하거나 피로한 부위를 눌러 주세요.','선택 해제'],
@@ -183,7 +205,7 @@ const figureLabels={
 function partLabel(key,lang){
   const [part,side]=key.split('-');
   const p=data.bodyParts.find(x=>x.id===part);
-  const prefixes={en:['Left ','Right '],zh:['左侧','右侧'],ko:['왼쪽 ','오른쪽 '],ja:['左の','右の']};
+  const prefixes={en:['Left ','Right '],zh:['左侧','右侧'],ko:['왼쪽 ','오른쪽 '],ja:['左の','右の'],hi:['बाईं ओर: ','दाईं ओर: ']};
   const name=lang==='en'&&side?p.enOne:p[lang];
   if(lang==='en'&&side){
     const sideName=side==='L'?'left':'right';
@@ -264,12 +286,25 @@ function quizScreen(){
   }
   return subhead('クイズ')+content;
 }
+function languageManager(){
+  const {order,visible}=state.languageSettings;
+  return `<section class="panel stack" aria-labelledby="language-settings">
+    <h3 id="language-settings">言語の表示と順番</h3>
+    <p>接客と学習で使う言語を選べます。表示する言語は1つ以上必要です。</p>
+    <ol class="language-order">${order.map((id,index)=>`<li>
+      <label class="check"><input type="checkbox" name="visible-language" value="${id}" ${visible.includes(id)?'checked':''}> ${languageLabels[id]}</label>
+      <div class="actions">
+        ${button('上へ','language-up',{value:id,title:languageLabels[id]+'を上へ',disabled:index===0})}
+        ${button('下へ','language-down',{value:id,title:languageLabels[id]+'を下へ',disabled:index===order.length-1})}
+      </div></li>`).join('')}</ol>
+  </section>`;
+}
 function settingsScreen(){
   const lang=currentLang();
   return `${subhead('設定')}<section class="panel stack">
     <h3>文字サイズ</h3><div class="actions" role="group" aria-label="文字サイズ">
     ${[[18,'標準'],[20,'大きめ'],[24,'特大']].map(([size,label])=>button(label+' '+size,'font-size',{value:size,pressed:state.fontSize===size})).join('')}</div>
-    </section><section class="panel stack">
+    </section>${languageManager()}<section class="panel stack">
     <h3>お店とデータ</h3><div class="actions">
       ${button('お店のメニュー','go',{value:'menus'})}${button('マイフレーズ管理','go',{value:'phrase-settings'})}
       ${button('バックアップ・復元','go',{value:'backup'})}
@@ -314,9 +349,9 @@ function renderMenuEditor(){
   return `${subhead(m?'メニュー編集':'メニュー登録','menus')}<form data-form="menu" class="panel stack">
     ${['ja',...languages].map(l=>{
       const label=l==='ja'?'日本語':languageLabels[l];
-      return `<fieldset class="stack"><legend>${label}</legend>${field('メニュー名','name-'+l,m?.name[l],'text','maxlength="100" required')}
-      ${textarea('説明文','description-'+l,m?.description[l],'maxlength="800"')}
-      ${field('施術範囲','scope-'+l,m?.scope[l],'text','maxlength="140"')}</fieldset>`;
+      return `<fieldset class="stack"><legend>${label}</legend>${field('メニュー名','name-'+l,m?menuTranslation(m,'name',l):'','text','maxlength="100"'+(l==='hi'?'':' required'))}
+      ${textarea('説明文','description-'+l,m?menuTranslation(m,'description',l):'','maxlength="800"')}
+      ${field('施術範囲','scope-'+l,m?menuTranslation(m,'scope',l):'','text','maxlength="140"')}</fieldset>`;
     }).join('')}
     ${checkbox('オイルを使用する','oil',m?.oil??false)}
     ${checkbox('ほかのメニューと組み合わせられる','combine',m?.combine??true)}
@@ -371,7 +406,7 @@ function draw(preserve=true){
   const partsOpen=preserve&&main.querySelector('.body-parts')?.open;
   document.documentElement.style.setProperty('--text-size',state.fontSize+'px');
   const pageMap={
-    home,category:categoryScreen,guest:()=>makeGuestScreen(state,reception,guest,lang),pressure:()=>answerScreen('pressure'),pain:()=>answerScreen('pain'),body:bodyScreen,
+    home,'language-assist':languageAssist,category:categoryScreen,guest:()=>makeGuestScreen(state,reception,guest,lang),pressure:()=>answerScreen('pressure'),pain:()=>answerScreen('pain'),body:bodyScreen,
     posture:postureScreen,search:()=>searchScreen(searchState.query,searchState.source,searchState.category,categoryChoices),
     pocket:()=>pocketEditor(pocketRows(),lang),'pocket-add':()=>pocketPicker(pocketQuery,availablePocketPhrases(),state.pocket),
     gestures:()=>gestureScreen(lang),...study.views,quiz:quizScreen,favorites:()=>subhead('お気に入り')+phraseList(state.favorites.map(phraseByKey).filter(Boolean)),
@@ -379,12 +414,12 @@ function draw(preserve=true){
   };
   document.body.classList.toggle('body-route',page==='body');
   document.body.classList.toggle('body-expanded',page==='body'&&bodyExpanded);
-  document.body.classList.toggle('guest-route',page==='guest');
+  document.body.classList.toggle('guest-route',page==='guest'||page==='language-assist');
   document.body.classList.toggle('gesture-route',page==='gestures');
   $('header').innerHTML=`<div class="brand"><img src="./salon-gogaku-green-192.png" width="44" height="44" alt=""><div><h1>サロン語学</h1>${page==='home'?'<p class="brand-tagline">接客にも、毎日の学習にも。</p>':''}</div></div>
     `;
   const isStudy=study.hasStudyPage(page);
-  const languages=['guest','menu-edit','phrase-edit'].includes(page)?'':languagePicker();
+  const languages=['guest','language-assist','menu-edit','phrase-edit'].includes(page)?'':languagePicker();
   const markup=(isStudy?'':languages)+pageMap[page]();
   renderAdPage(main,markup,page,adPlacement[page],ad(),isStudy?languages:'');
   main.classList.toggle('study-main',isStudy);
@@ -407,7 +442,8 @@ function draw(preserve=true){
   if(page==='settings')syncVoices(lang);
 }
 function go(next,push=true){
-  if(next!==page){if(study.hasStudyPage(page))study.stop();answer='';studyAudio.cancel();}
+  if(next!==page){
+    ++languageRequest;if(study.hasStudyPage(page))study.stop();answer='';studyAudio.cancel();}
   if(next==='body'&&next!==page){bodySelection.clear();bodyView='both';bodyExpanded=false;}
   if(next==='quiz'&&quiz&&quiz.lang!==currentLang())quiz=null;
   if(next==='pocket-add'&&next!==page)pocketQuery='';
@@ -435,7 +471,7 @@ function openRoute(){
     category=Number(route.at(-1));
     go('category',false);
   }else{
-    const safeRoutes=['home','search','pressure','pain','body','posture','quiz','favorites','pocket','pocket-add','gestures',...studyPages,...workPages];
+    const safeRoutes=['home','search','pressure','pain','body','posture','language-assist','quiz','favorites','pocket','pocket-add','gestures',...studyPages,...workPages];
     editId=history.state?.editId??'';
     phraseReturn=history.state?.phraseReturn==='search'?'search':'phrase-settings';
     if(route==='gestures')gestureFrom=history.state?.gestureFrom??'home';
@@ -505,20 +541,80 @@ function downloadBackup(){
   link.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
+async function updateLanguages(settings,language,focusSelector){
+  const request=++languageRequest;
+  try{await loadLanguage(language);}
+  catch{
+    if(request===languageRequest){
+      draw();
+      toast('言語データを読み込めませんでした。接続を確認して、もう一度お試しください。');
+    }
+    return;
+  }
+  if(request!==languageRequest)return;
+  const changed=language!==currentLang();
+  if(changed){if(study.hasStudyPage(page))study.stop();studyAudio.cancel();}
+  if(!commit(s=>{s.language=language;s.languageSettings=settings;})){draw();return;}
+  if(changed){
+    if(study.hasStudyPage(page))study.languageChanged(page);
+    if(quiz?.done)quiz=null;
+    if(page==='search')saveSession();
+  }
+  draw();
+  const target=focusSelector&&main.querySelector(focusSelector);
+  if(target&&!target.disabled)target.focus({preventScroll:true});
+}
+async function useVisitorLanguage(value){
+  if(!Object.hasOwn(languageInfo,value))return;
+  const request=++languageRequest;
+  try{await loadLanguage(value);}
+  catch{
+    if(request===languageRequest)toast('言語データを読み込めませんでした。接続を確認して、もう一度お試しください。');
+    return;
+  }
+  if(request!==languageRequest)return;
+  visitorLanguage=value;
+  studyAudio.cancel();
+  if(page==='language-assist')go('home');
+  else draw();
+}
+function moveLanguage(id,offset){
+  const settings=state.languageSettings;
+  const order=[...settings.order],index=order.indexOf(id),next=index+offset;
+  if(index<0||next<0||next>=order.length)return;
+  [order[index],order[next]]=[order[next],order[index]];
+  const direction=offset<0?'up':'down';
+  void updateLanguages(languageSettings({...settings,order}),currentLang(),`[data-action="language-${direction}"][data-value="${id}"]`);
+}
+function toggleLanguage(input){
+  const id=input.value;
+  const settings=state.languageSettings;
+  const visible=input.checked?[...settings.visible,id]:settings.visible.filter(l=>l!==id);
+  if(!visible.length){input.checked=true;toast('表示する言語を1つ以上選んでください。');return;}
+  const next=languageSettings({...settings,visible});
+  void updateLanguages(next,next.visible.includes(currentLang())?currentLang():next.visible[0],`input[name="visible-language"][value="${id}"]`);
+}
 const actions={
   go,
   category(value){category=Number(value);go('category');},
   language(value){
-    if(value===currentLang())return;
-    if(study.hasStudyPage(page))study.stop();
-    studyAudio.cancel();
-    if(commit(s=>{s.language=value;})){
-      if(study.hasStudyPage(page))study.languageChanged(page);
-      if(quiz?.done)quiz=null;
-      if(page==='search')saveSession();
-      draw();
-    }
+    if(!state.languageSettings.visible.includes(value))return;
+    if(visitorLanguage&&contactPages.has(page)){void useVisitorLanguage(value);return;}
+    void updateLanguages(state.languageSettings,value);
   },
+  'visitor-choose'(){
+    visitorSearch=$('search')?.value.trim()??'';
+    go('language-assist');
+  },
+  'visitor-language':value=>void useVisitorLanguage(value),
+  'visitor-reset'(){
+    ++languageRequest;
+    visitorLanguage='';
+    studyAudio.cancel();
+    draw();
+  },
+  'language-up':value=>moveLanguage(value,-1),
+  'language-down':value=>moveLanguage(value,1),
   phrase(key){const p=phraseByKey(key);if(p)showCustomer(p,{phrase:p});},
   'posture-detail'(key){
     const phrase=phraseByKey(key)??data.phrases.find(p=>p.key===key);
@@ -583,7 +679,7 @@ const actions={
   'body-whole'(){changeZone('whole');},
   'body-clear'(){bodySelection.clear();draw();},
   'quiz-start'(){
-    if(quizMode==='listen'&&(!synth||(!voiceOptions(currentLang()).length&&synth.getVoices().length))){
+    if(quizMode==='listen'&&(!synth||(!voiceOptions(currentLang()).length&&(currentLang()==='hi'||synth.getVoices().length)))){
       toast('この言語の音声を端末で使えるようにしてください。');return;
     }
     const questions=makeQuiz(phrases(),state,currentLang(),quizMode,quizPool);
@@ -728,7 +824,7 @@ function saveMenu(form){
   const f=new FormData(form);
   const getTranslated=key=>Object.fromEntries(['ja',...languages].map(l=>[l,String(f.get(`${key}-${l}`)??'').trim()]));
   const name=getTranslated('name'),description=getTranslated('description'),scope=getTranslated('scope');
-  if(Object.values(name).some(value=>!value)){toast('4言語のメニュー名を入力してください。');return;}
+  if(['ja',...defaultLanguages].some(lang=>!name[lang])){toast('日本語・英語・中国語・韓国語のメニュー名を入力してください。');return;}
   const durations=[...new Set(digits(f.get('durations')).split(/[,、\s]+/).map(Number))].sort((a,b)=>a-b);
   const minimum=Number(f.get('minimum'));
   if(!durations.every(validDuration)||!validDuration(minimum)||!durations.some(n=>n>=minimum)){
@@ -761,11 +857,11 @@ function savePhrase(form){
   const phrase={ja:values.ja.trim(),category:values.category};
   if(!phrase.ja){toast('日本語のフレーズを入力してください。');return;}
   for(const language of languages){
-    phrase[language]=values[language].trim();
-    phrase[language+'Reading']=phrase[language]?values['reading-'+language].trim():'';
+    phrase[language]=(values[language]??'').trim();
+    phrase[language+'Reading']=phrase[language]?(values['reading-'+language]??'').trim():'';
   }
   if(!languages.some(language=>phrase[language])){
-    toast('英語・中国語・韓国語のいずれかを入力してください。');
+    toast('外国語の翻訳を1つ以上入力してください。');
     return;
   }
   if(commit(s=>{
@@ -800,7 +896,11 @@ async function restore(fileInput){
   try {restored=importBackup(JSON.parse(await file.text()));}
   catch{toast('復元できませんでした。対応するバックアップJSONを選んでください。');return;}
   if(!confirm(`ポケット ${restored.pocket.length}件、お気に入り ${restored.favorites.length}件、追加フレーズ ${restored.customPhrases.length}件、メニュー ${restored.menus.length}件。この内容で端末のデータを置き換えますか？`))return;
+  try{await loadLanguage(restored.language);}
+  catch{toast('言語データを読み込めません。再接続して復元をお試しください。');return;}
+  ++languageRequest;
   if(commit(s=>Object.assign(s,restored))){
+    visitorLanguage='';
     Object.keys(drafts).forEach(key=>delete drafts[key]);saveSession();
     quiz=null;reception.course={};reception.showPrices=null;reception.priceKind='auto';
     draw();toast('バックアップを復元しました。');
@@ -898,6 +998,7 @@ document.addEventListener('change',e=>{
   if(['search-source','search-category'].includes(input.name)){
     searchState[input.name==='search-source'?'source':'category']=input.value;saveSession();renderSearch();return;
   }
+  if(input.name==='visible-language'){toggleLanguage(input);return;}
   if(input.name==='my-category'){myCategory=input.value;draw();return;}
   if(input.id==='body-view'){bodyView=input.value;draw();$('body-view').focus({preventScroll:true});return;}
   if(input.id==='restore-file'){void restore(input);return;}
@@ -925,5 +1026,21 @@ function stopWhenLeaving(){
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopWhenLeaving();});
 window.addEventListener('pagehide',stopWhenLeaving);
-openRoute();
-if(startupError)toast(startupError);
+async function start(){
+  try{await loadLanguage(currentLang());}
+  catch{
+    startupError='言語データを読み込めませんでした。接続を確認してください。';
+    const fallback=state.languageSettings.visible.find(id=>id!==currentLang())??'en';
+    try{
+      await loadLanguage(fallback);
+      state.language=fallback;
+      if(!state.languageSettings.visible.includes(fallback))state.languageSettings=languageSettings();
+    }catch{
+      main.textContent=startupError;
+      return;
+    }
+  }
+  openRoute();
+  if(startupError)toast(startupError);
+}
+void start();

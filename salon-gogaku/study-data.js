@@ -1,4 +1,4 @@
-import data from './phrases.js';
+import data from './phrases.js?v=15';
 
 export const firstPhrases=[
   'reception-1','reception-2','reception-3','reception-5','reception-7','reception-8',
@@ -13,7 +13,8 @@ scenes.splice(5,0,{id:'posture',label:'姿勢の指示'});
 const postureKeys=new Set(data.phrases.filter(p=>data.posturePhrases.includes(p.ja)).map(p=>p.key));
 
 export const defaultListen={group:'first',japanese:true,normal:1,slow:.55,wait:2,repeats:1,random:false};
-const langSet=new Set(['en','zh','ko']);
+import {languages} from './languages.js?v=15-hi-qa';
+const langSet=new Set(languages);
 const safeId=id=>typeof id==='string'&&id.length>0&&id.length<=80;
 const date=value=>typeof value==='string'&&Number.isFinite(Date.parse(value));
 const record=(value,predicate)=>value&&typeof value==='object'&&!Array.isArray(value)&&Object.entries(value).every(([key,current])=>predicate(key,current));
